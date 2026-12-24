@@ -1,5 +1,5 @@
 /* Página privada para agregar prototipos: lee el archivo, muestra el modelo y arma la carpeta del proyecto */
-const V = '20261225', REPO = 'https://github.com/edrei-portafolio/edrei-portafolio.github.io';
+const V = '20261226', REPO = 'https://github.com/edrei-portafolio/edrei-portafolio.github.io';
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const esc = (s) => s.replace(/[\r\n]+/g, ' ').trim();

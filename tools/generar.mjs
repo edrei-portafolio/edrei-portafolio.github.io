@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITIO = 'https://edrei-portafolio.github.io';
-const V = '20261225';   // cambia este número si editas estilos o programas: así nadie ve una versión vieja
+const V = '20261226';   // cambia este número si editas estilos o programas: así nadie ve una versión vieja
 const p = (...x) => join(RAIZ, ...x);
 const lee = (f) => readFileSync(p(f), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

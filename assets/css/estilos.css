@@ -298,12 +298,14 @@ input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:inset 0 0 
 .serv{display:grid;align-content:start;gap:12px;text-decoration:none}
 .serv-img{display:block;overflow:hidden;background:var(--night)}
 .serv-img img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .9s var(--ease-out)}
+/* Qué parte de cada foto se conserva cuando la columna es angosta */
+.serv[href$="modelado-3d/"] img{object-position:9% 50%} .serv[href$="impresion-3d/"] img{object-position:36% 50%} .serv[href$="/fabricacion/"] img{object-position:72% 50%}
 .serv b{font:500 clamp(1rem,.95rem + .25vw,1.1875rem)/1.3 var(--f-body);text-wrap:balance}
 .serv b span{padding-bottom:3px;background:linear-gradient(var(--green) 0 0) 0 100%/0 1px no-repeat,linear-gradient(var(--line-ctl) 0 0) 0 100%/100% 1px no-repeat;transition:background-size .3s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){.serv:hover img{transform:scale(1.03)}.serv:hover b span{background-size:100% 1px,100% 1px}}
 @media (min-width:640px){
   .tipo-serv{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-  .tipo:nth-child(odd) .tipo-serv{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .tipo:nth-child(odd) .tipo-serv,#solo-diseno .tipo-serv{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   .serv-img img{aspect-ratio:auto;height:clamp(200px,27vw,400px)}
 }
 @media (min-width:900px){.tipo{grid-template-columns:minmax(0,5fr) minmax(0,7fr);scroll-margin-top:0}.tipo-serv{grid-column:1/-1}}
