@@ -188,19 +188,20 @@ export class Motor {
   prepara(raiz, clips = []) {
     raiz.updateMatrixWorld(true);
     const caja = new Box3().setFromObject(raiz, true), t = caja.getSize(new Vector3()), k = raiz.userData.marco;
-    const marco = k ? new Box3(new Vector3(...k.slice(0, 3)), new Vector3(...k.slice(3))) : caja.clone();
-    if (!k && clips.length) {   // si se mueve, el cuadro incluye todo el recorrido
-      const q = new AnimationMixer(raiz); clips.forEach(x => q.clipAction(x).play());
-      for (let i = 1; i < 8; i++) { q.setTime(clips[0].duration * i / 8); raiz.updateMatrixWorld(true); marco.union(new Box3().setFromObject(raiz, true)); }
-      q.stopAllAction(); q.uncacheRoot(raiz); raiz.updateMatrixWorld(true);
-    }
-    const c = marco.getCenter(new Vector3()), R = marco.getSize(new Vector3()).length() / 2 || 1;
     const piezas = [], mallas = []; let id = 0, esfuerzo = false;
     raiz.traverse(o => { if (o.isMesh) mallas.push(o); });
     // Cada nodo directo de la escena es una pieza que se puede separar
     const nodos = mallas.length ? [...new Set(mallas.map(o => { let n = o; while (n.parent && n.parent !== raiz) n = n.parent; return n; }))] : [];
+    const cajas = nodos.map(n => new Box3().setFromObject(n, true));
+    if (clips.length) {   // si se mueve, cada pieza ocupa todo su recorrido
+      const q = new AnimationMixer(raiz); clips.forEach(x => q.clipAction(x).play());
+      for (let i = 1; i < 8; i++) { q.setTime(clips[0].duration * i / 8); raiz.updateMatrixWorld(true); nodos.forEach((n, j) => cajas[j].union(new Box3().setFromObject(n, true))); }
+      q.stopAllAction(); q.uncacheRoot(raiz); raiz.updateMatrixWorld(true);
+    }
+    const marco = k ? new Box3(new Vector3(...k.slice(0, 3)), new Vector3(...k.slice(3))) : cajas.reduce((m, b) => m.union(b), caja.clone());
+    const c = marco.getCenter(new Vector3()), R = marco.getSize(new Vector3()).length() / 2 || 1;
     const datos = nodos.some(n => n.userData.despiece);
-    for (const n of nodos) {
+    for (const [i, n] of nodos.entries()) {
       const g = new Group(); raiz.add(g); g.add(n);   // sin nombre: la animación busca las piezas por nombre y movería el grupo
       let d = new Vector3();
       if (datos) d.fromArray(n.userData.despiece || [0, 0, 0]);
@@ -208,7 +209,7 @@ export class Motor {
         const k = new Box3().setFromObject(n, true).getCenter(new Vector3()).sub(c), ax = Math.abs(k.x) > Math.abs(k.y) && Math.abs(k.x) > Math.abs(k.z) ? 'x' : Math.abs(k.y) > Math.abs(k.z) ? 'y' : 'z';
         d[ax] = k[ax] * 1.25;
       }
-      piezas.push({ g, d, nombre: n.name });
+      piezas.push({ g, d, nombre: n.name, caja: cajas[i] });
     }
     for (const o of mallas) {
       id++; const verde = /^verde/.test(o.material?.name || ''), clave = verde ? -id : id;
@@ -219,7 +220,7 @@ export class Motor {
     const cont = new Group(), centro = new Group(); cont.add(centro); centro.add(raiz); centro.scale.setScalar(1 / R); raiz.position.sub(c);
     // esquinas de cada pieza, para encuadrar el despiece completo
     cont.updateMatrixWorld(true); const total = new Box3();
-    for (const p of piezas) { const b = new Box3().setFromObject(p.g, true); p.dn = p.d.clone().divideScalar(R); p.esq = ESQUINAS.map(([i, j, k]) => new Vector3(i ? b.max.x : b.min.x, j ? b.max.y : b.min.y, k ? b.max.z : b.min.z)); for (const q of p.esq) total.expandByPoint(q.clone().add(p.dn)); }
+    for (const p of piezas) { const b = p.caja; b.min.sub(c).divideScalar(R); b.max.sub(c).divideScalar(R); p.dn = p.d.clone().divideScalar(R); p.esq = ESQUINAS.map(([i, j, k]) => new Vector3(i ? b.max.x : b.min.x, j ? b.max.y : b.min.y, k ? b.max.z : b.min.z)); for (const q of p.esq) total.expandByPoint(q.clone().add(p.dn)); }
     // una muestra de puntos de la superficie, para encuadrar la vista inicial
     const n = mallas.reduce((s, o) => s + o.geometry.attributes.position.count, 0), salto = Math.max(1, Math.floor(n / 40000)), puntos = [], v = new Vector3();
     for (const o of mallas) { const q = o.geometry.attributes.position; for (let i = 0; i < q.count; i += salto) { v.fromBufferAttribute(q, i).applyMatrix4(o.matrixWorld); puntos.push(v.x, v.y, v.z); } }
