@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<title>Agregar un prototipo | Edrei</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0f12">
+<!-- marco:cabeza -->
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/estilos.css?v=20261224">
+<script src="/assets/js/config.js?v=20261224" defer></script>
+<script type="module" src="/assets/js/sitio.js?v=20261224"></script>
+<!-- /marco:cabeza -->
+<link rel="stylesheet" href="/agregar/agregar.css?v=20261224">
+<script type="module" src="/agregar/agregar.js?v=20261224"></script>
+</head>
+<body class="agregar">
+<!-- marco:sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="logo-edrei" viewBox="0 0 406 100"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M9 0L80 0L80 22L22 22L22 39L72 39L72 61L22 61L22 78L80 78L80 100L9 100L0 91L0 9ZM105 0L152 0L176 24L176 76L152 100L105 100L96 91L96 9ZM118 22L143 22L154 33L154 67L143 78L118 78ZM201 0L262 0L272 10L272 48L262 58L272 68L272 100L250 100L250 74L244 68L214 68L214 100L192 100L192 9ZM214 22L250 22L250 46L214 46ZM297 0L368 0L368 22L310 22L310 39L360 39L360 61L310 61L310 78L368 78L368 100L297 100L288 91L288 9ZM384 0L406 0L406 100L384 100Z"/></symbol>
+  <symbol id="i-ir" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16"/></symbol>
+  <symbol id="i-pantalla" viewBox="0 0 20 20"><path d="M3 7.5V3h4.5M12.5 3H17v4.5M17 12.5V17h-4.5M7.5 17H3v-4.5"/></symbol>
+  <symbol id="i-giro-i" viewBox="0 0 20 20"><path d="M3.4 8.2A7 7 0 1 1 3 11M3 3.6v4.8h4.8"/></symbol>
+  <symbol id="i-giro-d" viewBox="0 0 20 20"><path d="M16.6 8.2A7 7 0 1 0 17 11M17 3.6v4.8h-4.8"/></symbol>
+  <symbol id="i-regla" viewBox="0 0 20 20"><path d="M2.5 6.5h15v7h-15zM6 6.5v3M9.5 6.5v4M13 6.5v3"/></symbol>
+  <symbol id="i-mover" viewBox="0 0 20 20"><circle cx="10" cy="10" r="3"/><path d="M10 2.5v2.8M10 14.7v2.8M2.5 10h2.8M14.7 10h2.8M4.7 4.7l2 2M13.3 13.3l2 2M15.3 4.7l-2 2M6.7 13.3l-2 2"/></symbol>
+  <symbol id="i-ra" viewBox="0 0 20 20"><path d="M2.5 6V2.5H6M14 2.5h3.500V6M17.500 14v3.500H14M6 17.500H2.500V14M10 5.500l4 2.250v4.500L10 14.500l-4-2.250v-4.500zM6 7.750l4 2.250 4-2.250M10 10v4.500"/></symbol>
+</svg>
+<!-- /marco:sprite -->
+<main id="contenido">
+  <header class="a-cab">
+    <a class="a-logo" href="/" aria-label="Edrei, ir al inicio"><svg aria-hidden="true"><use href="#logo-edrei"/></svg></a>
+    <h1>Agregar un prototipo</h1>
+    <p class="guia">Convierte tu archivo de Fusion en un proyecto de tu página. Todo pasa en tu computadora: el archivo original no se sube a ningún lado.</p>
+  </header>
+
+  <div class="a-g">
+    <form class="a-form" id="ficha" novalidate>
+      <section class="a-paso" id="p-archivo">
+        <h2>Elige tu archivo</h2>
+        <label class="a-suelta" id="suelta"><input type="file" id="archivo" accept=".step,.stp,.iges,.igs,.stl,.3mf,.obj,.glb"><b id="suelta-t">Arrastra aquí tu archivo o búscalo</b><span>STEP es el mejor. También sirven IGES, STL, 3MF, OBJ y GLB.</span></label>
+        <p class="estado" id="estado" role="status"></p>
+        <details class="a-ayuda"><summary>¿Cómo lo saco de Fusion?</summary><p>Abre tu diseño y entra a <b>Archivo → Exportar</b>. En <b>Tipo</b> elige <b>STEP</b> y guarda. Si es un ensamble, cada componente llega como una pieza separada y tus clientes van a poder separarlas.</p></details>
+        <div class="a-ajuste" id="ajuste" hidden>
+          <p class="a-mide">Mide <b id="mide"></b></p>
+          <div class="chips" id="unidades" role="group" aria-label="Unidades del archivo"><button type="button" data-u="mm">mm</button><button type="button" data-u="cm">cm</button><button type="button" data-u="in">pulgadas</button><button type="button" data-u="m">metros</button></div>
+          <p class="a-nota">Si las medidas no cuadran, cambia la unidad.</p>
+          <div class="chips"><button type="button" data-gira="x">Pararla o acostarla</button><button type="button" data-gira="z">Voltearla de lado</button></div>
+        </div>
+      </section>
+
+      <section class="a-paso" id="p-material" hidden>
+        <h2>Material de cada pieza</h2>
+        <div class="f"><label for="todas">Todas las piezas</label><select id="todas"></select></div>
+        <div class="a-piezas" id="piezas"></div>
+      </section>
+
+      <section class="a-paso" id="p-datos" hidden>
+        <h2>Cuéntalo en pocas palabras</h2>
+        <div class="f"><label for="nombre">Nombre del proyecto</label><input id="nombre" type="text" maxlength="60" placeholder="Ejemplo: Soporte para cámara"></div>
+        <div class="f"><label for="frase">Qué hace o qué problema resuelve</label><textarea id="frase" rows="3" maxlength="240" placeholder="Ejemplo: Sujeta una cámara de 400 g y absorbe la vibración del motor."></textarea></div>
+        <div class="f"><label for="estado-p">Estado</label><select id="estado-p"><option value="">Sin etiqueta</option><option>Prototipo</option><option>Pieza fabricada</option><option>En diseño</option><option>Proyecto propio</option><option>Modelo de muestra</option></select></div>
+        <div id="datos"></div>
+        <button class="link a-mas" type="button" id="otro-dato">Agregar otro dato</button>
+        <div class="f"><label for="orden">Lugar en la lista</label><input id="orden" type="text" inputmode="numeric" value="1"><p class="a-nota">El 1 sale primero y más grande.</p></div>
+      </section>
+
+      <section class="a-paso" id="p-guardar" hidden>
+        <h2>Elige la portada y guarda</h2>
+        <p class="texto">Gira el modelo hasta que te guste. Tal como lo estás viendo, así sale en tu página antes de que alguien lo gire.</p>
+        <div class="a-guardar"><button class="btn" type="button" id="guardar"><span>Guardar la carpeta</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></button><p class="estado" id="estado-g" role="status"></p></div>
+        <ol class="s-pasos" id="subir" hidden>
+          <li><span><b>Abre GitHub</b><a class="link" id="ir-github" href="https://github.com/edrei-portafolio/edrei-portafolio.github.io/upload/main/proyectos" target="_blank" rel="noopener">Página para subir proyectos</a></span></li>
+          <li><span><b>Arrastra la carpeta completa</b><span id="nombre-carpeta"></span></span></li>
+          <li><span><b>Presiona «Commit changes»</b>En uno o dos minutos aparece en tu página.</span></li>
+        </ol>
+      </section>
+    </form>
+
+    <div class="a-vista">
+      <figure class="visor" id="v-previa"><div class="visor-escena"><p class="a-vacio">Aquí vas a ver tu modelo</p></div></figure>
+      <p class="a-nota" id="peso"></p>
+    </div>
+  </div>
+
+  <section class="a-lista" aria-labelledby="t-lista">
+    <h2 id="t-lista">Proyectos que ya están en tu página</h2>
+    <ul id="lista"></ul>
+  </section>
+</main>
+</body>
+</html>

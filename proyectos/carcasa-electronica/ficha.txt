@@ -1,0 +1,9 @@
+nombre: Carcasa para electrónica
+frase: Protege una placa de control y se cierra con cuatro tornillos. Tiene ventilación y salidas para los cables.
+estado: Modelo de muestra
+Medidas: 132 × 92 × 40 mm
+Material: Plástico PETG
+Proceso: Impresión 3D
+vista: -32, 28
+orden: 2
+descripcion de la imagen: Carcasa de plástico abierta con su placa electrónica

@@ -1,0 +1,25 @@
+/* Página privada para agregar prototipos */
+.agregar main{max-width:86rem;margin:0 auto;padding:28px max(var(--pad),env(safe-area-inset-right,0px)) var(--s-9) max(var(--pad),env(safe-area-inset-left,0px))}
+.a-logo{display:block;width:fit-content} .a-logo svg{display:block;width:112px;height:28px}
+.a-cab h1{margin:var(--s-7) 0 var(--s-3);font:600 var(--t-l)/1.05 var(--f-display);font-stretch:112%;letter-spacing:-.025em} .a-cab .guia{max-width:44rem}
+.a-g{display:grid;gap:var(--s-7) calc(var(--gutter)*2);margin-top:var(--s-7)}
+@media (min-width:960px){.a-g{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.a-vista{position:sticky;top:24px}}
+@media (max-width:959px){.a-vista{order:-1}.agregar:not(.con-modelo) .a-vista{display:none}}
+.a-form{display:grid;gap:var(--s-7)}
+.a-paso{display:grid;gap:var(--s-5)} .a-paso+.a-paso{padding-top:var(--s-6);border-top:1px solid var(--line)}
+.a-paso h2,.a-lista h2{font:600 var(--t-s)/1.25 var(--f-display);font-stretch:108%}
+.a-suelta{position:relative;display:grid;gap:6px;padding:var(--s-6) var(--s-5);border:1px dashed var(--line-ctl);cursor:pointer;transition:border-color .2s ease,background-color .2s ease} .a-suelta b{font-weight:500;font-size:1.0625rem} .a-suelta span{color:var(--mist);font-size:.9375rem}
+.a-suelta input{position:absolute;inset:0;opacity:0;cursor:pointer} .a-suelta:focus-within{outline:2px solid var(--cyan);outline-offset:3px} .a-suelta.encima{border-color:var(--green);background:var(--ink-2)}
+@media (hover:hover){.a-suelta:hover{border-color:var(--text)}}
+.a-paso .estado:empty{display:none}
+.a-ayuda summary{cursor:pointer;color:var(--mist);font-size:.9375rem} .a-ayuda p{margin-top:var(--s-2);color:var(--mist);font-size:.9375rem;max-width:56ch}
+.a-ajuste{display:grid;gap:var(--s-3)} .a-mide b{font-weight:500;font-variant-numeric:tabular-nums}
+.chips button{min-height:44px;padding:0 15px;border:1px solid var(--line-ctl);font:500 .9375rem/1.2 var(--f-body);color:var(--mist);transition:color .2s ease,background-color .2s ease} .chips button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--ink)} @media (hover:hover){.chips button:hover:not([aria-pressed="true"]){color:var(--text);border-color:var(--text)}}
+.a-nota{font-size:.875rem;line-height:1.5;color:var(--dim)}
+.f select{width:100%;min-height:50px;padding:11px 14px;font:400 1rem/1.4 var(--f-body);color:var(--text);background:var(--ink-2);border:1px solid var(--line-ctl);border-radius:0}
+.f select:focus,.a-dato input:focus{outline:none;border-color:var(--green)}
+.a-piezas{display:grid;max-height:22rem;overflow:auto;border-top:1px solid var(--line)} .a-pieza{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gutter);align-items:center;padding:6px 0;border-bottom:1px solid var(--line)} .a-pieza span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.9375rem} .a-pieza select{min-height:44px;padding:8px 10px;font-size:.9375rem}
+#datos{display:grid;gap:var(--s-2)} .a-dato{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 44px;gap:8px} .a-dato input{min-width:0;min-height:46px;padding:9px 12px;font:400 1rem/1.4 var(--f-body);color:var(--text);background:var(--ink-2);border:1px solid var(--line-ctl);border-radius:0} .a-dato button{display:grid;place-items:center;color:var(--mist)}
+.a-mas{justify-self:start} .a-guardar{display:grid;gap:var(--s-3);justify-items:start} .a-guardar .btn{min-width:17rem}
+.a-vista .visor-escena{aspect-ratio:1} .a-vacio{position:absolute;inset:0;display:grid;place-items:center;color:var(--dim)} .vivo .a-vacio{display:none} .a-vista .a-nota{margin-top:var(--s-3)}
+.a-lista{margin-top:var(--s-9)} .a-lista ul{margin-top:var(--s-4);border-top:1px solid var(--line)} .a-lista li{display:flex;flex-wrap:wrap;gap:4px var(--s-5);justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)} .a-lista div{display:flex;gap:var(--s-5);font-size:.9375rem}
