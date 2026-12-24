@@ -188,14 +188,20 @@ export class Motor {
   prepara(raiz, clips = []) {
     raiz.updateMatrixWorld(true);
     const caja = new Box3().setFromObject(raiz, true), t = caja.getSize(new Vector3()), k = raiz.userData.marco;
-    const marco = k ? new Box3(new Vector3(...k.slice(0, 3)), new Vector3(...k.slice(3))) : caja, c = marco.getCenter(new Vector3()), R = marco.getSize(new Vector3()).length() / 2 || 1;
+    const marco = k ? new Box3(new Vector3(...k.slice(0, 3)), new Vector3(...k.slice(3))) : caja.clone();
+    if (!k && clips.length) {   // si se mueve, el cuadro incluye todo el recorrido
+      const q = new AnimationMixer(raiz); clips.forEach(x => q.clipAction(x).play());
+      for (let i = 1; i < 8; i++) { q.setTime(clips[0].duration * i / 8); raiz.updateMatrixWorld(true); marco.union(new Box3().setFromObject(raiz, true)); }
+      q.stopAllAction(); q.uncacheRoot(raiz); raiz.updateMatrixWorld(true);
+    }
+    const c = marco.getCenter(new Vector3()), R = marco.getSize(new Vector3()).length() / 2 || 1;
     const piezas = [], mallas = []; let id = 0, esfuerzo = false;
     raiz.traverse(o => { if (o.isMesh) mallas.push(o); });
     // Cada nodo directo de la escena es una pieza que se puede separar
     const nodos = mallas.length ? [...new Set(mallas.map(o => { let n = o; while (n.parent && n.parent !== raiz) n = n.parent; return n; }))] : [];
     const datos = nodos.some(n => n.userData.despiece);
     for (const n of nodos) {
-      const g = new Group(); g.name = n.name; raiz.add(g); g.add(n);
+      const g = new Group(); raiz.add(g); g.add(n);   // sin nombre: la animación busca las piezas por nombre y movería el grupo
       let d = new Vector3();
       if (datos) d.fromArray(n.userData.despiece || [0, 0, 0]);
       else if (nodos.length > 1) {   // sin datos: se separa a lo largo del eje dominante, desde el centro

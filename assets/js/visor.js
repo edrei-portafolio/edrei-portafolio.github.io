@@ -18,6 +18,7 @@ const traeMotor = () => {
   return (pidiendo ||= import(MOTOR).then((m) => { motor = m.crea(); motor.alDibujar = alDibujar; motor.alPerder = () => actual?.suelta(); gestos(motor.lienzo); return motor; }).catch((e) => { pidiendo = null; throw e; }));
 };
 const el = (tag, clase, html, attrs) => { const e = document.createElement(tag); if (clase) e.className = clase; if (html) e.innerHTML = html; for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+export const medida = (v) => String(v >= 100 || Math.abs(v - Math.round(v)) < .1 ? Math.round(v) : Math.round(v * 10) / 10).replace('.', ',');   // un disco de 70 se lee 70, no 69,9
 const icono = (id) => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 class Visor {
@@ -110,7 +111,7 @@ class Visor {
       const g = s.children[i], [a, b, a2, b2] = c.p, dx = b2[0] - a2[0], dy = b2[1] - a2[1], L = Math.hypot(dx, dy) || 1, u = [dx / L, dy / L];
       g.style.opacity = L < 30 ? 0 : 1;
       const aux = (p, q) => { const k = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, d = [(q[0] - p[0]) / k, (q[1] - p[1]) / k]; return `M${n(p[0] + d[0] * 5)} ${n(p[1] + d[1] * 5)}L${n(q[0] + d[0] * 6)} ${n(q[1] + d[1] * 6)}`; };
-      const mm = c.mm >= 100 ? Math.round(c.mm) : Math.round(c.mm * 10) / 10, txt = `${String(mm).replace('.', ',')} mm`, mx = (a2[0] + b2[0]) / 2, my = (a2[1] + b2[1]) / 2, largo = txt.length * 4 + 8, corta = L < largo * 2 + 34, hueco = corta ? 0 : largo, sx = Math.sign((a2[0] - a[0]) * -u[1] + (a2[1] - a[1]) * u[0]) || 1, fx = corta ? -u[1] * 15 * sx : 0, fy = corta ? u[0] * 15 * sx : 0;   // si no cabe en la línea, el número va afuera
+      const txt = `${medida(c.mm)} mm`, mx = (a2[0] + b2[0]) / 2, my = (a2[1] + b2[1]) / 2, largo = txt.length * 4 + 8, corta = L < largo * 2 + 34, hueco = corta ? 0 : largo, sx = Math.sign((a2[0] - a[0]) * -u[1] + (a2[1] - a[1]) * u[0]) || 1, fx = corta ? -u[1] * 15 * sx : 0, fy = corta ? u[0] * 15 * sx : 0;   // si no cabe en la línea, el número va afuera
       g.children[0].setAttribute('d', `${aux(a, a2)}${aux(b, b2)}M${n(a2[0])} ${n(a2[1])}L${n(mx - u[0] * hueco)} ${n(my - u[1] * hueco)}M${n(mx + u[0] * hueco)} ${n(my + u[1] * hueco)}L${n(b2[0])} ${n(b2[1])}`);
       const f = (p, k) => `M${n(p[0])} ${n(p[1])}l${n(k * u[0] * 9 - u[1] * 2.6)} ${n(k * u[1] * 9 + u[0] * 2.6)}l${n(u[1] * 5.2)} ${n(-u[0] * 5.2)}z`; g.children[1].setAttribute('d', f(a2, 1) + f(b2, -1));
       let r = Math.atan2(dy, dx) * 180 / Math.PI; if (r > 90) r -= 180; if (r < -90) r += 180;
