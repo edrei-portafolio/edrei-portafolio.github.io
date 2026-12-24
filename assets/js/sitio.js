@@ -1,6 +1,6 @@
 /* Edrei · comportamiento del sitio: navegación, portada, pasos y contacto.
    El visor 3D vive en visor.js y el motor 3D (pesado) solo se descarga cuando hace falta. */
-import * as visor from './visor.js?v=20261224';
+import * as visor from './visor.js?v=20261225';
 
 const CFG = Object.assign({ nombre: 'Edrei', whatsapp: '', correo: '', foto: '', redes: {} }, window.EJEZ_CONFIG || {});
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];

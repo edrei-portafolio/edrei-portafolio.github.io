@@ -1,5 +1,5 @@
 /* Página privada para agregar prototipos: lee el archivo, muestra el modelo y arma la carpeta del proyecto */
-const V = '20261224', REPO = 'https://github.com/edrei-portafolio/edrei-portafolio.github.io';
+const V = '20261225', REPO = 'https://github.com/edrei-portafolio/edrei-portafolio.github.io';
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const esc = (s) => s.replace(/[\r\n]+/g, ' ').trim();
@@ -73,7 +73,7 @@ $('#otro-dato').addEventListener('click', () => dato().focus());
 export async function archivos() {
   await ocupado; const a = M.activo, az = Math.round(((a.azT % 360) + 540) % 360 - 180), el = Math.round(a.elT); a.zoomT = a.zoom = 1; a.azT = a.az = az; a.elT = a.elev = el; a.margen = M.margenPara(a.modelo, az, el);
   const f = {}, grande = await M.captura(1200), ext = grande.type === 'image/webp' ? 'webp' : 'png'; f['modelo.glb'] = glb; f['modelo.usdz'] = new Uint8Array(await C.aUsdz(grupo));
-  f[`portada.${ext}`] = new Uint8Array(await grande.arrayBuffer()); if (ext === 'webp') f['portada-600.webp'] = new Uint8Array(await (await M.captura(600)).arrayBuffer());
+  f[`portada.${ext}`] = new Uint8Array(await grande.arrayBuffer()); if (ext === 'webp') f['portada-800.webp'] = new Uint8Array(await (await M.captura(800)).arrayBuffer());
   const datos = $$('.a-dato').map((x) => $$('input', x).map((i) => esc(i.value))).filter(([k, v]) => k && v), nombre = esc($('#nombre').value);
   f['ficha.txt'] = [`nombre: ${nombre}`, `frase: ${esc($('#frase').value)}`, $('#estado-p').value ? `estado: ${$('#estado-p').value}` : '', ...datos.map(([k, v]) => `${k.replace(/:/g, '')}: ${v}`), `vista: ${az}, ${el}`, `orden: ${parseInt($('#orden').value, 10) || 1}`, `descripcion de la imagen: ${nombre}, modelo 3D`].filter(Boolean).join('\n') + '\n';
   return { carpeta: slug(nombre) || 'proyecto', f };

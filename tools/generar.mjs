@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITIO = 'https://edrei-portafolio.github.io';
-const V = '20261224';   // cambia este número si editas estilos o programas: así nadie ve una versión vieja
+const V = '20261225';   // cambia este número si editas estilos o programas: así nadie ve una versión vieja
 const p = (...x) => join(RAIZ, ...x);
 const lee = (f) => readFileSync(p(f), 'utf8');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -46,7 +46,7 @@ if (existsSync(p('proyectos'))) for (const d of readdirSync(p('proyectos')).sort
     const portada = busca(c, 'portada.jpg', 'portada.jpeg', 'portada.png', 'portada.webp'); if (!portada) throw new Error(`falta la imagen de portada (portada.webp, .jpg o .png). ${OTRA}`);
     const [az, el] = (f.vista || '-34, 22').split(/[,;]/).map((x) => parseFloat(x) || 0), n = parseFloat(f.orden);
     let id = slug(f.nombre) || slug(d) || 'proyecto'; while (proyectos.some((q) => q.id === id)) id += '-2';
-    proyectos.push({ ...f, id, c: '/' + c.split(/[\\/]/).map(encodeURIComponent).join('/'), modelo: encodeURIComponent(modelo), portada: encodeURIComponent(portada), foto: /\.jpe?g$/i.test(portada), az, el, orden: Number.isFinite(n) ? n : 99, usdz: busca(c, 'modelo.usdz'), ...miraGlb(p(c, modelo)), peq: /\.webp$/i.test(portada) && busca(c, 'portada-600.webp') });
+    proyectos.push({ ...f, id, c: '/' + c.split(/[\\/]/).map(encodeURIComponent).join('/'), modelo: encodeURIComponent(modelo), portada: encodeURIComponent(portada), foto: /\.jpe?g$/i.test(portada), az, el, orden: Number.isFinite(n) ? n : 99, usdz: busca(c, 'modelo.usdz'), ...miraGlb(p(c, modelo)), peq: /\.webp$/i.test(portada) && busca(c, 'portada-800.webp') });
   } catch (e) { avisos.push(`El proyecto "${d}" no se publicó: ${e.message}.`); }
 }
 const muestra = (q) => /^modelo de muestra/i.test(q.estado || '');   // con el mismo número de orden, tus proyectos van antes que los de muestra
@@ -55,7 +55,7 @@ proyectos.sort((a, b) => a.orden - b.orden || muestra(a) - muestra(b) || a.c.loc
 const mb = (n) => (n < .95 ? `${Math.max(1, Math.round(n * 1024))} KB` : `${n.toFixed(1).replace('.', ',')} MB`);
 const visor = (q, { auto = true, barra = true, primero = false } = {}) => `<figure class="visor" id="v-${q.id}" data-visor${auto ? ' data-auto' : ''}${barra ? ' data-barra' : ''} data-nombre="${esc(q.nombre)}" data-modelo="${q.c}/${q.modelo}"${q.usdz ? ` data-usdz="${q.c}/${encodeURIComponent(q.usdz)}"` : ''} data-az="${q.az}" data-el="${q.el}" data-piezas="${q.piezas}"${q.anima ? ' data-anima' : ''}>
           <div class="visor-escena">
-            <img class="visor-portada${q.foto ? ' foto' : ''}" src="${q.c}/${q.portada}"${q.peq ? ` srcset="${q.c}/${encodeURIComponent(q.peq)} 600w, ${q.c}/${q.portada} 1200w" sizes="(min-width:1100px) 680px, 100vw"` : ''} width="1200" height="1200" alt="${esc(q['descripcion de la imagen'] || q.nombre)}"${primero ? '' : ' loading="lazy"'} decoding="async">
+            <img class="visor-portada${q.foto ? ' foto' : ''}" src="${q.c}/${q.portada}"${q.peq ? ` srcset="${q.c}/${encodeURIComponent(q.peq)} 800w, ${q.c}/${q.portada} 1200w" sizes="(min-width:1100px) 680px, 100vw"` : ''} width="1200" height="1200" alt="${esc(q['descripcion de la imagen'] || q.nombre)}"${primero ? '' : ' loading="lazy"'} decoding="async">
             <button class="visor-girar" type="button">Girar en 3D <small>${mb(q.mb)}</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>

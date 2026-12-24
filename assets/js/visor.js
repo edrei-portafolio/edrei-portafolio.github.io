@@ -2,7 +2,7 @@
    Primero se ve la portada (una imagen). El 3D se descarga solo cuando hace falta:
    en computadora, al llegar al proyecto; en celular, al tocar "Girar en 3D".
    Hay un solo lienzo, que se muda al visor en uso. */
-const V = '20261224', NS = 'http://www.w3.org/2000/svg';
+const V = '20261225', NS = 'http://www.w3.org/2000/svg';
 const MOTOR = new URL(`./visor-motor.min.js?v=${V}`, import.meta.url).href;
 const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
 const raiz = document.documentElement, quieto = matchMedia('(prefers-reduced-motion: reduce)');
