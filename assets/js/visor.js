@@ -10,18 +10,24 @@ const comodo = matchMedia('(min-width:1024px) and (hover:hover) and (pointer:fin
 const visores = new Map(), aLaVista = new Map();
 let motor = null, pidiendo = null, actual = null, turno = 0;
 
-const puede3D = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+const puede3D = (() => { try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch { return false; } })();
 export const ahorra = () => !puede3D || !!navigator.connection?.saveData;
-const traeMotor = () => (pidiendo ||= import(MOTOR).then((m) => { motor = m.crea(); motor.alDibujar = alDibujar; gestos(motor.lienzo); return motor; }).catch((e) => { pidiendo = null; throw e; }));
+export const solo = () => comodo.matches && !ahorra();   // en computadora se enciende sin tocar nada
+const traeMotor = () => {
+  if (motor?.perdido) motor = pidiendo = null;   // el equipo le quitó la memoria al 3D y no la devolvió: se empieza con uno nuevo
+  return (pidiendo ||= import(MOTOR).then((m) => { motor = m.crea(); motor.alDibujar = alDibujar; motor.alPerder = () => actual?.suelta(); gestos(motor.lienzo); return motor; }).catch((e) => { pidiendo = null; throw e; }));
+};
 const el = (tag, clase, html, attrs) => { const e = document.createElement(tag); if (clase) e.className = clase; if (html) e.innerHTML = html; for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 const icono = (id) => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 class Visor {
   constructor(fig) {
     this.fig = fig; this.d = fig.dataset; this.escena = $('.visor-escena', fig); this.nombre = this.d.nombre || 'la pieza';
-    this.modo = this.d.modo || 'solido'; this.sep = 0; this.vivo = false; this.boton = $('.visor-girar', fig); visores.set(fig, this);
+    this.modo = this.d.modo || 'solido'; this.sep = 0; this.vivo = this.conCotas = this.moviendo = false; this.boton = $('.visor-girar', fig); visores.set(fig, this);
     if (!puede3D) { fig.classList.add('sin-3d'); return; }
-    this.boton?.addEventListener('click', () => this.activa().then((ok) => ok && this.escena.focus({ preventScroll: true })));
+    this.boton?.addEventListener('click', () => this.activa().then((ok) => {
+      const a = document.activeElement; if (ok && (!a || a === document.body || fig.contains(a))) this.escena.focus({ preventScroll: true });   // si la persona ya está en otra parte, no se le quita el cursor
+    }));
     if ('barra' in this.d) this.arma();
     this.escena.addEventListener('keydown', (e) => this.tecla(e));
     ra(this);
@@ -49,30 +55,35 @@ class Visor {
   activa({ discreto = false } = {}) {
     if (this.vivo) return Promise.resolve(true);
     if (!puede3D) return Promise.resolve(false);
-    if (!discreto) { this.fig.classList.add('cargando'); this.avisa(''); }
+    if (!discreto) { this.pedido = true; this.fig.classList.add('cargando'); this.avisa(''); }   // alguien lo pidió: si falla, se le avisa
+    this.yo = ++turno;   // manda el último que se pidió, aunque ya estuviera cargando
     if (this.pend) return this.pend;
-    const yo = ++turno; this.fig.classList.remove('fallo');
+    this.fig.classList.remove('fallo');
     return (this.pend = (async () => {
       try {
         const m = await traeMotor(), modelo = await m.carga(this.d.modelo, (p) => this.fig.style.setProperty('--carga', p.toFixed(2)));
-        if (yo !== turno) return false;
+        if (this.yo !== turno) { this.reinicia(); return false; }
         if (actual && actual !== this) actual.suelta();
         actual = this; this.vivo = true;
-        m.monta(this.escena, modelo, { az: +(this.d.az || -34), elev: +(this.d.el || 22), modo: this.modoActual(), margen: +(this.d.margen || .86) });
+        m.monta(this.escena, modelo, { az: +(this.d.az || -34), elev: +(this.d.el || 22), modo: this.modoActual(), margen: +this.d.margen || 0 });
         m.lienzo.setAttribute('aria-label', `Modelo 3D: ${this.nombre}`); this.fijaTacto();
         if (this.sep) m.separa(this.sep, true); if (this.conCotas) m.mide(true);
         for (const [k, v] of [['tabindex', '0'], ['role', 'group'], ['aria-label', `Modelo 3D de ${this.nombre}. Flechas para girarlo, más y menos para acercarlo.`]]) this.escena.setAttribute(k, v);
-        this.fig.classList.add('vivo', 'usado'); if ('vaiven' in this.d && !quieto.matches) m.vaiven(true);
+        const enBoton = document.activeElement === this.boton; this.fig.classList.add('vivo', 'usado'); if (enBoton) this.escena.focus({ preventScroll: true });   // el botón se esconde: el foco pasa a la pieza
+        if ('vaiven' in this.d && !quieto.matches) m.vaiven(true);
         this.pintaCotas(); return true;
-      } catch (e) { console.error(e); if (!discreto) { this.fig.classList.add('fallo'); this.avisa('No se pudo cargar el 3D. Revisa tu conexión y vuelve a intentarlo.'); } return false; }
-      finally { this.fig.classList.remove('cargando'); this.pend = null; }
+      } catch (e) { console.error(e); this.reinicia(); if (this.pedido) { this.fig.classList.add('fallo'); this.avisa('No se pudo cargar el 3D. Revisa tu conexión y vuelve a intentarlo.'); } return false; }
+      finally { this.fig.classList.remove('cargando'); this.pend = null; this.pedido = false; }
     })());
   }
   suelta() {
     if (this.fig.classList.contains('es-completa')) this.completa(false);
     this.vivo = false; this.fig.classList.remove('vivo', 'tocado', 'arrastrando'); for (const k of ['tabindex', 'role', 'aria-label']) this.escena.removeAttribute(k);
-    if (this.moviendo) { this.moviendo = false; this.pintaMover(); } if (this.sep) { this.sep = 0; this.pintaRango(); } if (this.conCotas) { this.conCotas = false; this.bCotas?.setAttribute('aria-pressed', 'false'); }
-    this.svg?.remove(); if (actual === this) { actual = null; motor?.desmonta(); }
+    this.reinicia(); this.pintaCotas(); if (actual === this) { actual = null; motor?.desmonta(); }
+  }
+  reinicia() {   // sin 3D queda la foto: los botones vuelven a decir lo que se ve en ella
+    this.sep = 0; this.moviendo = this.conCotas = false; if (!this.d.fase) this.modo = this.d.modo || 'solido';
+    this.pintaModo(); this.pintaRango(); this.pintaMover(); this.bCotas?.setAttribute('aria-pressed', 'false');
   }
   avisa(t) { (this.aviso ||= this.escena.appendChild(el('p', 'visor-aviso', '', { role: 'status' }))).textContent = t; }
   modoActual() { return this.d.fase || this.modo; }
@@ -81,7 +92,8 @@ class Visor {
   /* Órdenes: cualquiera de ellas despierta el visor */
   orden(fn) { return this.activa().then((ok) => { if (ok) { fn(motor); this.pintaCotas(); } return ok; }); }
   gira(g) { return this.orden((m) => { this.toca(); m.gira(-g, 0); }); }
-  pideModo(m) { this.modo = m; $$('[data-modo]', this.barra || this.fig).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.modo === m))); return this.orden((q) => q.modo(m, quieto.matches)); }
+  pideModo(m) { this.modo = m; this.pintaModo(); return this.orden((q) => q.modo(m, quieto.matches)); }
+  pintaModo() { if (this.barra) $$('[data-modo]', this.barra).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.modo === this.modo))); }
   pideSeparar(v) { this.sep = v; this.pintaRango(); const quita = v > 0 && this.conCotas; if (quita) { this.conCotas = false; this.bCotas?.setAttribute('aria-pressed', 'false'); } return this.orden((m) => { m.separa(v); if (quita) m.mide(false); }); }
   pideMover(si) { this.moviendo = si; this.pintaMover(); return this.orden((m) => m.mueve(si)); }
   pideCotas(si) { this.conCotas = si; this.bCotas?.setAttribute('aria-pressed', String(si)); return this.orden((m) => { if (si && this.sep) { this.sep = 0; this.pintaRango(); m.separa(0); } m.mide(si); }); }
@@ -90,7 +102,7 @@ class Visor {
 
   /* Medidas generales, dibujadas en SVG para que siempre salgan nítidas */
   pintaCotas() {
-    this.fig.classList.toggle('midiendo', this.vivo && this.conCotas);
+    this.fig.classList.toggle('midiendo', !!(this.vivo && this.conCotas));
     if (!this.vivo || !this.conCotas || this.sep > .02) { this.svg?.remove(); return; }
     const s = (this.svg ||= (() => { const x = document.createElementNS(NS, 'svg'); x.setAttribute('class', 'visor-cotas'); x.setAttribute('aria-hidden', 'true'); for (let i = 0; i < 3; i++) { const g = document.createElementNS(NS, 'g'); g.innerHTML = '<path/><path class="fl"/><text text-anchor="middle" dominant-baseline="central"></text>'; x.append(g); } return x; })());
     if (!s.isConnected) this.escena.append(s); const n = (v) => v.toFixed(1);
@@ -113,8 +125,11 @@ class Visor {
   }
 
   fijaTacto() { if (motor) motor.lienzo.style.touchAction = this.fig.classList.contains('es-completa') ? 'none' : 'pan-y'; }
-  completa(si) {
+  completa(si, porAtras = false) {
     const f = this.fig, b = this.bPantalla; if (si === f.classList.contains('es-completa')) return;
+    if (si) {   // el botón atrás del celular cierra la pantalla completa en vez de salir de la página
+      history.pushState({ visor: f.id }, ''); this.atras = () => { if (history.state?.visor !== f.id) this.completa(false, true); }; addEventListener('popstate', this.atras);
+    } else { removeEventListener('popstate', this.atras); if (!porAtras) history.back(); }
     if (si) { this.hueco = el('div'); this.hueco.style.height = `${f.offsetHeight}px`; f.before(this.hueco); this.y = scrollY; } else { this.hueco?.remove(); if (motor?.activo) motor.activo.zoomT = 1; }
     f.classList.toggle('es-completa', si); raiz.classList.toggle('visor-abierto', si);
     let n = f; while (n && n !== document.body) { for (const h of n.parentElement.children) if (h !== n && !['SCRIPT', 'STYLE'].includes(h.tagName)) { if (si) { h.dataset.eraInerte = h.inert ? '1' : ''; h.inert = true; } else if ('eraInerte' in h.dataset) { h.inert = h.dataset.eraInerte === '1'; delete h.dataset.eraInerte; } } n = n.parentElement; }

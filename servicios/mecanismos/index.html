@@ -2,7 +2,7 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
+<script>(function(d){if('noModule' in HTMLScriptElement.prototype)d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
 <title>Diseño de mecanismos y circuitos neumáticos | Edrei</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Diseño mecanismos que empujan, giran o sujetan, y sus circuitos neumáticos, hidráulicos o electroneumáticos. Los pruebo en la computadora antes de armarlos.">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilos.css?v=20261224">
 <script src="/assets/js/config.js?v=20261224" defer></script>
-<script type="module" src="/assets/js/sitio.js?v=20261224"></script>
+<script type="module" src="/assets/js/sitio.js?v=20261224" onerror="document.documentElement.classList.remove('js')"></script>
 <!-- /marco:cabeza -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -98,10 +98,10 @@
   <section class="sec" aria-labelledby="t-mira">
     <div class="cab"><h2 class="frase" id="t-mira">Míralo moverse</h2><p class="guia">Toca «Mover» y después «Separar». Los dos engranajes abren los brazos y las barras mantienen los dedos paralelos.</p></div>
     <div class="s-2 s-visor">
-      <figure class="visor" id="v-pinza" data-visor data-auto data-barra data-nombre="Pinza para robot" data-modelo="/assets/3d/pinza.glb" data-az="-28" data-el="16" data-piezas="22" data-anima>
+      <figure class="visor" id="v-pinza" data-visor data-auto data-barra data-siempre data-nombre="Pinza para robot" data-modelo="/assets/3d/pinza.glb" data-az="-28" data-el="16" data-piezas="22" data-anima>
           <div class="visor-escena">
             <img class="visor-portada" src="/assets/img/visor-pinza-1200.webp" srcset="/assets/img/visor-pinza-600.webp 600w, /assets/img/visor-pinza-1200.webp 1200w" sizes="(min-width:1024px) 560px, 100vw" width="1200" height="1200" alt="Pinza para robot de aluminio con brazos verdes y engranajes" loading="lazy" decoding="async">
-            <button class="visor-girar" type="button">Girar en 3D <small>0,6 MB</small></button>
+            <button class="visor-girar" type="button">Girar en 3D <small>609 KB</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>
         </figure>
@@ -144,8 +144,8 @@
 <path class="t ida" d="M434 352L436 343L439 361L442 343L445 361L448 343L451 361L454 352"/>
 <path class="t" d="M302 384V398M350 384V398"/><path class="g" d="M295 398H309L302 410ZM343 398H357L350 410Z"/>
 <path class="g" d="M314 486H338L326 466Z"/>
-<g class="num"><text x="304" y="314">4</text><text x="348" y="314">2</text><text x="291" y="397">5</text><text x="317" y="397">1</text><text x="361" y="397">3</text></g>
-<g class="rot"><text x="150" y="26">Cilindro de doble efecto</text><text x="130" y="200" text-anchor="end">Regula</text><text x="130" y="218" text-anchor="end">el regreso</text><text x="488" y="200">Regula</text><text x="488" y="218">la salida</text><text x="470" y="348">Válvula 5/2 con</text><text x="470" y="367">botón y resorte</text><text x="352" y="484">Aire comprimido</text></g>
+<g class="num"><text x="304" y="314">4</text><text x="348" y="314">2</text><text x="287" y="396">5</text><text x="317" y="397">1</text><text x="365" y="396">3</text></g>
+<g class="rot"><text x="150" y="26">Cilindro de doble efecto</text><text x="130" y="200" text-anchor="end">Regula</text><text class="l2" x="130" y="218" text-anchor="end">el regreso</text><text x="488" y="200">Regula</text><text class="l2" x="488" y="218">la salida</text><text x="470" y="348">Válvula 5/2 con</text><text class="l2" x="470" y="367">botón y resorte</text><text x="352" y="484">Aire comprimido</text></g>
 </svg>
         <div class="circuito-ir"><button class="btn" id="probar" type="button" aria-pressed="false" hidden><span>Presiona el botón</span></button><figcaption class="pie-foto">Circuito de muestra. En verde, por dónde va el aire a presión.</figcaption></div></figure>
     </div>

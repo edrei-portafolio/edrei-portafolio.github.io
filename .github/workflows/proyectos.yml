@@ -17,22 +17,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main   # siempre lo último, aunque hayas subido dos proyectos seguidos
           fetch-depth: 0
-      - name: Armar la lista de proyectos
-        run: node tools/generar.mjs
-      - name: Guardar los cambios
+      - name: Armar la lista de proyectos y guardarla
         id: guardar
         run: |
-          if [ -z "$(git status --porcelain)" ]; then echo "No hay nada que cambiar"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "Actualiza la lista de proyectos"
-          git pull --rebase origin main
-          git push
-          echo "publicar=si" >> "$GITHUB_OUTPUT"
+          for intento in 1 2 3; do
+            node tools/generar.mjs
+            if [ -z "$(git status --porcelain)" ]; then echo "No hay nada que cambiar"; exit 0; fi
+            git add -A
+            git commit -m "Actualiza la lista de proyectos"
+            if git push origin HEAD:main; then echo "publicar=si" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "Subiste algo más al mismo tiempo: empiezo de nuevo con lo último"
+            git fetch origin main
+            git reset --hard origin/main
+          done
+          exit 1
       - name: Publicar la página
         if: steps.guardar.outputs.publicar == 'si'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Avisar si algún proyecto no se publicó
+        if: steps.guardar.outputs.avisos == 'si'
+        run: |
+          echo "Hay una carpeta con algo pendiente. El resumen de esta página dice qué falta y cómo arreglarlo."
+          exit 1

@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilos.css?v=20261224">
 <script src="/assets/js/config.js?v=20261224" defer></script>
-<script type="module" src="/assets/js/sitio.js?v=20261224"></script>
+<script type="module" src="/assets/js/sitio.js?v=20261224" onerror="document.documentElement.classList.remove('js')"></script>
 <!-- /marco:cabeza -->
 <link rel="stylesheet" href="/agregar/agregar.css?v=20261224">
 <script type="module" src="/agregar/agregar.js?v=20261224"></script>
@@ -69,17 +69,18 @@
         <div class="f"><label for="estado-p">Estado</label><select id="estado-p"><option value="">Sin etiqueta</option><option>Prototipo</option><option>Pieza fabricada</option><option>En diseño</option><option>Proyecto propio</option><option>Modelo de muestra</option></select></div>
         <div id="datos"></div>
         <button class="link a-mas" type="button" id="otro-dato">Agregar otro dato</button>
-        <div class="f"><label for="orden">Lugar en la lista</label><input id="orden" type="text" inputmode="numeric" value="1"><p class="a-nota">El 1 sale primero y más grande.</p></div>
+        <div class="f"><label for="orden">Lugar en la lista</label><input id="orden" type="text" inputmode="numeric" value="1"><p class="a-nota" id="nota-orden">El 1 sale primero y más grande.</p></div>
       </section>
 
       <section class="a-paso" id="p-guardar" hidden>
         <h2>Elige la portada y guarda</h2>
         <p class="texto">Gira el modelo hasta que te guste. Tal como lo estás viendo, así sale en tu página antes de que alguien lo gire.</p>
-        <div class="a-guardar"><button class="btn" type="button" id="guardar"><span>Guardar la carpeta</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></button><p class="estado" id="estado-g" role="status"></p></div>
+        <p class="a-nota" id="donde" hidden>Elige o crea una carpeta tuya, por ejemplo «Prototipos». El navegador no deja guardar directo en el Escritorio, Documentos ni Descargas.</p>
+        <div class="a-guardar"><button class="btn" type="button" id="guardar"><span>Guardar la carpeta</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></button><button class="link a-mas" type="button" id="en-zip" hidden>Descargarla en .zip</button><p class="estado" id="estado-g" role="status"></p></div>
         <ol class="s-pasos" id="subir" hidden>
           <li><span><b>Abre GitHub</b><a class="link" id="ir-github" href="https://github.com/edrei-portafolio/edrei-portafolio.github.io/upload/main/proyectos" target="_blank" rel="noopener">Página para subir proyectos</a></span></li>
           <li><span><b>Arrastra la carpeta completa</b><span id="nombre-carpeta"></span></span></li>
-          <li><span><b>Presiona «Commit changes»</b>En uno o dos minutos aparece en tu página.</span></li>
+          <li><span><b>Presiona «Commit changes»</b>En uno o dos minutos aparece en tu página. Si no aparece, <a class="link" href="https://github.com/edrei-portafolio/edrei-portafolio.github.io/actions" target="_blank" rel="noopener">aquí dice qué falta</a>.</span></li>
         </ol>
       </section>
     </form>

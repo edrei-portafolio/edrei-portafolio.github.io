@@ -7,5 +7,5 @@ Material: Aluminio y acero
 Proceso: Torno, CNC y tallado de engranajes
 Archivos: STEP, STL y planos en PDF
 vista: -32, 20
-orden: 1
+orden: 91
 descripcion de la imagen: Reductor planetario de aluminio con tres engranajes y eje de salida verde

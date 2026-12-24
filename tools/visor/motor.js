@@ -54,7 +54,8 @@ function entorno(renderer) {
   luz([.4, .6, 3.4], 3.2, 1.5, 5.6, [.96, .98, 1]);
   luz([3, .9, 1.1], .7, 3.2, 11, [.82, .93, 1]);
   luz([-3, 1.6, .9], .6, 3, 9.5, [.75, 1, .9]);
-  luz([1.9, -3.2, .4], 2.0, 2.6, 1.7, [.9, .96, 1]);
+  luz([1.9, -3.2, .4], 2.0, 2.6, 1.9, [.9, .96, 1]);
+  luz([.3, 3.3, 1.35], 4.4, 1.3, .72, [.88, .95, 1]);   // fondo: aclara las caras de arriba, como el rebote del render
   const g = new PMREMGenerator(renderer), t = g.fromScene(s, .012, .1, 50).texture;
   g.dispose(); s.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
   return t;
@@ -163,19 +164,25 @@ export class Motor {
     this.rtG = new WebGLRenderTarget(4, 4, o); this.rtA = new WebGLRenderTarget(4, 4, { minFilter: LinearFilter, magFilter: LinearFilter });
     this.quadE = new Scene(); this.quad = new Mesh(new BufferGeometry().setAttribute('position', new Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)).setAttribute('uv', new Float32BufferAttribute([0, 0, 2, 0, 0, 2], 2)), matLinea);
     this.quad.frustumCulled = false; this.quadE.add(this.quad); this.quadC = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    this.cache = new Map(); this.activo = null; this.cuadro = 0; this.alDibujar = null;
+    this.cache = new Map(); this.activo = null; this.cuadro = 0; this.alDibujar = this.alPerder = null;
     this.paso = this.paso.bind(this); this.tam = new Vector2(1, 1);
     this.ro = new ResizeObserver(() => { this.ajusta(); this.pinta(); });
     this.perdido = false;
-    this.lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); this.perdido = true; });
+    this.lienzo.addEventListener('webglcontextlost', e => { e.preventDefault(); this.perdido = true; this.alPerder?.(); });
     this.lienzo.addEventListener('webglcontextrestored', () => { this.perdido = false; this.escena.environment = entorno(r); this.pinta(); });
   }
 
   /* Carga (con caché) y deja el modelo en unidades de radio 1, centrado */
   async carga(url, avance) {
-    if (this.cache.has(url)) return this.cache.get(url);
-    const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url, e => avance?.(e.lengthComputable ? e.loaded / e.total : 0));
-    const m = this.prepara(gltf.scene, gltf.animations); this.cache.set(url, m); return m;
+    const c = this.cache; let m = c.get(url);
+    if (!m) { const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url, e => avance?.(e.lengthComputable ? e.loaded / e.total : 0)); m = this.prepara(gltf.scene, gltf.animations); }
+    c.delete(url); c.set(url, m);   // el último usado queda al final; de los más viejos se libera la memoria
+    for (const [u, x] of [...c]) { if (c.size <= 4) break; if (x !== m) this.olvida(u); }
+    return m;
+  }
+  olvida(url) {
+    const m = this.cache.get(url); if (!m || m === this.activo?.modelo) return; this.cache.delete(url);
+    for (const o of m.mallas) { o.geometry.dispose(); o.userData.base?.dispose(); }
   }
 
   prepara(raiz, clips = []) {
@@ -207,14 +214,24 @@ export class Motor {
     // esquinas de cada pieza, para encuadrar el despiece completo
     cont.updateMatrixWorld(true); const total = new Box3();
     for (const p of piezas) { const b = new Box3().setFromObject(p.g, true); p.dn = p.d.clone().divideScalar(R); p.esq = ESQUINAS.map(([i, j, k]) => new Vector3(i ? b.max.x : b.min.x, j ? b.max.y : b.min.y, k ? b.max.z : b.min.z)); for (const q of p.esq) total.expandByPoint(q.clone().add(p.dn)); }
+    // una muestra de puntos de la superficie, para encuadrar la vista inicial
+    const n = mallas.reduce((s, o) => s + o.geometry.attributes.position.count, 0), salto = Math.max(1, Math.floor(n / 40000)), puntos = [], v = new Vector3();
+    for (const o of mallas) { const q = o.geometry.attributes.position; for (let i = 0; i < q.count; i += salto) { v.fromBufferAttribute(q, i).applyMatrix4(o.matrixWorld); puntos.push(v.x, v.y, v.z); } }
     const Rt = total.isEmpty() ? 1 : total.getSize(new Vector3()).length() / 2;
     const mix = clips.length ? new AnimationMixer(raiz) : null, acc = mix ? clips.map(k => mix.clipAction(k)) : [];
     const cc = caja.getCenter(new Vector3()).sub(c).divideScalar(R), suelo = ((raiz.userData.piso ?? caja.min.y) - c.y) / R;
-    return { cont, raiz, piezas, mallas, R, suelo, cc, medidas: [t.x * 1000, t.y * 1000, t.z * 1000], media: t.clone().divideScalar(2 * R), Rt, mix, acc, dur: clips[0]?.duration || 0, esfuerzo, separable: piezas.length > 1 };
+    return { cont, raiz, piezas, mallas, puntos: new Float32Array(puntos), R, suelo, cc, medidas: [t.x * 1000, t.y * 1000, t.z * 1000], media: t.clone().divideScalar(2 * R), Rt, mix, acc, dur: clips[0]?.duration || 0, esfuerzo, separable: piezas.length > 1 };
   }
 
   /* Muestra un modelo dentro de un contenedor */
-  monta(el, modelo, { az = -34, elev = 22, modo = 'solido', margen = MARGEN } = {}) {
+  /* Distancia para que la pieza entre completa, con algo de aire, en su vista inicial. Es la misma en la portada y en vivo */
+  margenPara(m, az, elev) {
+    const k = Math.tan(FOV * RAD / 2) * .94, a = az * RAD, e = elev * RAD, z = new Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)), x = new Vector3(Math.cos(a), 0, -Math.sin(a)), y = z.clone().cross(x), p = m.puntos;
+    let d = 0; for (let i = 0; i < p.length; i += 3) { const u = Math.abs(p[i] * x.x + p[i + 2] * x.z), v = Math.abs(p[i] * y.x + p[i + 1] * y.y + p[i + 2] * y.z), w = p[i] * z.x + p[i + 1] * z.y + p[i + 2] * z.z; d = Math.max(d, w + Math.max(u, v) / k); }
+    return Math.max(MARGEN, d * Math.sin(FOV * RAD / 2));
+  }
+  monta(el, modelo, { az = -34, elev = 22, modo = 'solido', margen = 0 } = {}) {
+    margen ||= this.margenPara(modelo, az, elev);
     if (this.activo) { this.ro.unobserve(this.activo.el); this.mundo.clear(); }
     this.activo = { el, modelo, az, elev, azT: az, elT: elev, az0: az, el0: elev, zoom: 1, zoomT: 1, sep: 0, sepT: 0, modo, modoAnt: modo, barrido: 1, mover: false, t: 0, vaiven: false, tv: 0, margen, cot: 0, cotT: 0 };
     this.mundo.add(modelo.cont); el.append(this.lienzo); this.ro.observe(el); this.ajusta(); this.aplica(); this.pinta(true);
@@ -310,9 +327,12 @@ export class Motor {
   }
 
   captura(lado = 1200, tipo = 'image/webp', calidad = .86) {   // portada cuadrada con fondo transparente
-    const a = this.activo, t = this.tam.clone(), d = this.dpr; this.tam.set(lado / 2, lado / 2); this.dpr = 2; this.r.setPixelRatio(2); this.r.setSize(lado / 2, lado / 2, false);
+    this.tam.set(lado / 2, lado / 2); this.dpr = 2; this.r.setPixelRatio(2); this.r.setSize(lado / 2, lado / 2, false);
     this.rtG.setSize(lado * 1.5, lado * 1.5); this.rtA.setSize(lado, lado); this.escG = 1.5; this.aplica(); this.dibuja();
-    return new Promise(ok => this.lienzo.toBlob(b => { this.tam.set(0, 0); this.ajusta(); this.pinta(true); ok(b); }, tipo, calidad));
+    const k = document.createElement('canvas'); k.width = k.height = lado; const x = k.getContext('2d'); x.drawImage(this.lienzo, 0, 0, lado, lado); this.tam.set(0, 0); this.ajusta(); this.pinta(true);
+    const q = x.getImageData(0, 0, lado, lado), p = q.data, orilla = lado * .16;   // la sombra del piso se desvanece antes del borde: la imagen no termina en una línea
+    for (let i = 0, y = 0; y < lado; y++) for (let c = 0; c < lado; c++, i += 4) { const m = Math.min(c, y, lado - 1 - c, lado - 1 - y); if (m < orilla && p[i + 3] < 250 && p[i] + p[i + 1] + p[i + 2] < 60) { const f = m / orilla; p[i + 3] *= f * f * (3 - 2 * f); } }
+    x.putImageData(q, 0, 0); return new Promise(ok => k.toBlob(ok, tipo, calidad));
   }
 }
 export function crea() { return new Motor(); }

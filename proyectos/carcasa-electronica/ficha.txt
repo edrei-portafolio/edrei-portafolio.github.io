@@ -5,5 +5,5 @@ Medidas: 132 × 92 × 40 mm
 Material: Plástico PETG
 Proceso: Impresión 3D
 vista: -32, 28
-orden: 2
+orden: 92
 descripcion de la imagen: Carcasa de plástico abierta con su placa electrónica

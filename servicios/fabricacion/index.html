@@ -2,7 +2,7 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
+<script>(function(d){if('noModule' in HTMLScriptElement.prototype)d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
 <title>Fabricación de piezas en Lima: CNC, láser y metal | Edrei</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Fabrico piezas de metal y plástico con CNC, corte láser y metalmecánica, desde un prototipo hasta lotes medianos y con las medidas revisadas. Lima.">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilos.css?v=20261224">
 <script src="/assets/js/config.js?v=20261224" defer></script>
-<script type="module" src="/assets/js/sitio.js?v=20261224"></script>
+<script type="module" src="/assets/js/sitio.js?v=20261224" onerror="document.documentElement.classList.remove('js')"></script>
 <!-- /marco:cabeza -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -80,7 +80,7 @@
   </nav>
 </div>
 </header>
-<a class="btn cotiza" href="/#contacto" data-cotiza data-servicio="CNC, láser y metalmecánica" data-tipo="con-fabricacion"><span>Cotiza tu proyecto</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
+<a class="btn cotiza" href="/#contacto" data-cotiza data-servicio="CNC, láser y metalmecánica"><span>Cotiza tu proyecto</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
 <!-- /marco:barra -->
 
 <main class="cont" id="contenido">
@@ -90,13 +90,13 @@
     <h1>Fabricación de piezas: CNC, corte láser y metalmecánica</h1>
     <div class="s-cab-g">
       <p class="guia">Llevo tu diseño a la máquina correcta. Fabrico con equipo propio o con talleres aliados, reviso las medidas y te entrego la pieza lista para montar.</p>
-      <div class="s-ir"><a class="btn" href="/#contacto" data-servicio="CNC, corte láser y metalmecánica" data-tipo="con-fabricacion"><span>Cotiza tu pieza</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a><a class="link" href="/#proyectos">Ver proyectos</a></div>
+      <div class="s-ir"><a class="btn" href="/#contacto" data-servicio="CNC, corte láser y metalmecánica"><span>Cotiza tu pieza</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a><a class="link" href="/#proyectos">Ver proyectos</a></div>
     </div>
     <figure class="s-foto"><img src="/assets/img/servicio-fabricacion-1500.webp" srcset="/assets/img/servicio-fabricacion-900.webp 900w, /assets/img/servicio-fabricacion-1500.webp 1500w" sizes="(min-width:1024px) 78vw, 100vw" width="1500" height="1000" alt="Fresa CNC cortando un bloque de aluminio" fetchpriority="high" decoding="async"><figcaption>Fresado de un soporte en aluminio. Ilustración de muestra.</figcaption></figure>
   </header>
 
   <section class="sec" aria-labelledby="t-procesos">
-    <div class="cab"><h2 class="frase" id="t-procesos">Qué proceso le toca a tu pieza</h2><p class="guia">La forma manda. Si no sabes cuál es el tuyo, mándame una foto y te lo digo.</p></div>
+    <div class="cab"><h2 class="frase" id="t-procesos">Qué proceso le toca a tu pieza</h2><p class="guia">La forma manda. CNC quiere decir que una computadora guía la máquina que corta. Si no sabes cuál es el tuyo, mándame una foto y te lo digo.</p></div>
     <div class="tabla" role="region" aria-label="Tabla: Qué proceso le toca a cada pieza" tabindex="0"><table>
           <thead><tr><th scope="col">Proceso</th><th scope="col">Tu pieza es</th><th scope="col">Materiales comunes</th></tr></thead>
           <tbody>
@@ -110,12 +110,12 @@
   </section>
 
   <section class="sec" aria-labelledby="t-conjunto">
-    <div class="cab"><h2 class="frase" id="t-conjunto">Un conjunto, varios procesos</h2><p class="guia">Separa este reductor con el control deslizante: cada pieza sale de una máquina distinta.</p></div>
+    <div class="cab"><h2 class="frase" id="t-conjunto">Un conjunto, varios procesos</h2><p class="guia">Separa este reductor con el control deslizante: unas piezas se fresan, otras se tornean, a los engranajes se les tallan los dientes y lo estándar se compra.</p></div>
     <div class="s-2 s-visor">
-      <figure class="visor" id="v-reductor" data-visor data-auto data-barra data-nombre="Reductor planetario" data-modelo="/assets/3d/reductor.glb" data-az="-32" data-el="20" data-piezas="16" data-anima>
+      <figure class="visor" id="v-reductor" data-visor data-auto data-barra data-siempre data-nombre="Reductor planetario" data-modelo="/assets/3d/reductor.glb" data-az="-32" data-el="20" data-piezas="16" data-anima>
           <div class="visor-escena">
             <img class="visor-portada" src="/assets/img/visor-reductor-1200.webp" srcset="/assets/img/visor-reductor-600.webp 600w, /assets/img/visor-reductor-1200.webp 1200w" sizes="(min-width:1024px) 560px, 100vw" width="1200" height="1200" alt="Reductor planetario de aluminio con eje de salida verde" loading="lazy" decoding="async">
-            <button class="visor-girar" type="button">Girar en 3D <small>0,8 MB</small></button>
+            <button class="visor-girar" type="button">Girar en 3D <small>854 KB</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>
         </figure>
@@ -173,7 +173,7 @@
 
   <section class="cierre" aria-labelledby="t-cierre">
     <div><h2 class="frase" id="t-cierre">¿Ya tienes el plano?</h2><p class="guia">Mándamelo con la cantidad que necesitas. Si solo tienes la idea, empezamos por ahí.</p></div>
-    <a class="btn" href="/#contacto" data-servicio="CNC, corte láser y metalmecánica" data-tipo="con-fabricacion"><span>Escribir un mensaje</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
+    <a class="btn" href="/#contacto" data-servicio="CNC, corte láser y metalmecánica"><span>Escribir un mensaje</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
   </section>
 
   <section class="sec s-rel" aria-labelledby="t-rel">

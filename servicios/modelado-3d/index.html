@@ -2,7 +2,7 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
+<script>(function(d){if('noModule' in HTMLScriptElement.prototype)d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
 <title>Modelado 3D y planos de fabricación en Lima | Edrei</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Paso tu idea, un dibujo o una pieza a un modelo 3D con medidas reales y planos que cualquier taller entiende. Entrego STEP, STL, DWG y PDF.">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilos.css?v=20261224">
 <script src="/assets/js/config.js?v=20261224" defer></script>
-<script type="module" src="/assets/js/sitio.js?v=20261224"></script>
+<script type="module" src="/assets/js/sitio.js?v=20261224" onerror="document.documentElement.classList.remove('js')"></script>
 <!-- /marco:cabeza -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[

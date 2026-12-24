@@ -6,5 +6,5 @@ Movimiento: Un solo motor para los dos dedos
 Material: Aluminio, acero y caucho
 Proceso: CNC y corte láser
 vista: -28, 16
-orden: 3
+orden: 93
 descripcion de la imagen: Pinza para robot de aluminio con brazos verdes y engranajes a la vista

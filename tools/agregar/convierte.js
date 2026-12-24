@@ -31,6 +31,7 @@ function propone(c) {
 const lineal = (c) => { const k = new Color().setRGB(c[0], c[1], c[2], SRGBColorSpace); return [k.r, k.g, k.b]; };
 
 /* ---------- Leer ---------- */
+const aviso = (t) => Object.assign(new Error(t), { aviso: true });   // mensajes pensados para la persona; los demás errores se cuentan con otras palabras
 let trabajador = null;
 function occt(b, iges, base) {
   trabajador ||= new Worker(URL.createObjectURL(new Blob([`importScripts('${base}occt-import-js.js');let o;onmessage=async(e)=>{try{o=o||await occtimportjs({locateFile:(n)=>'${base}'+n});const p={linearUnit:'millimeter',linearDeflectionType:'bounding_box_ratio',linearDeflection:.0007,angularDeflection:.32},u=new Uint8Array(e.data.b);postMessage({r:e.data.iges?o.ReadIgesFile(u,p):o.ReadStepFile(u,p)})}catch(x){postMessage({error:String(x&&x.message||x)})}}`], { type: 'text/javascript' })));
@@ -42,7 +43,7 @@ const suaviza = (g) => { let x = g.index ? g.toNonIndexed() : g.clone(); for (co
 export async function lee(archivo, base) {
   const ext = archivo.name.split('.').pop().toLowerCase(), b = await archivo.arrayBuffer(); let piezas = [], unidad = 'mm', arriba = 'z';
   if (['step', 'stp', 'iges', 'igs'].includes(ext)) {
-    const r = await occt(b, ext[0] === 'i', base); if (!r.success) throw new Error('El archivo no se pudo leer. Vuelve a exportarlo desde Fusion.');
+    const r = await occt(b, ext[0] === 'i', base); if (!r.success) throw aviso('El archivo no se pudo leer. Vuelve a exportarlo desde Fusion.');
     const hojas = []; const baja = (n, grupo, nivel) => { for (const i of n.meshes) hojas.push({ i, nombre: r.meshes[i].name || n.name, grupo }); n.children.forEach((h) => baja(h, nivel ? grupo : h.name || `pieza ${hojas.length + 1}`, nivel + 1)); };
     let raiz = r.root; while (!raiz.meshes.length && raiz.children.length === 1) raiz = raiz.children[0]; baja(raiz, raiz.name, 0);
     const geo = (i) => { const m = r.meshes[i], g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(m.attributes.position.array), 3)); if (m.attributes.normal) g.setAttribute('normal', new BufferAttribute(new Float32Array(m.attributes.normal.array), 3)); g.setIndex(new BufferAttribute(new Uint32Array(m.index.array), 1)); if (!m.attributes.normal) g.computeVertexNormals(); return g; };
@@ -57,8 +58,9 @@ export async function lee(archivo, base) {
       g.applyMatrix4(m.matrixWorld); if (ext !== 'glb' || !g.attributes.normal) g = suaviza(g); const mt = Array.isArray(m.material) ? m.material[0] : m.material, c = mt?.color?.clone().convertLinearToSRGB();
       piezas.push({ nombre: m.name || m.parent?.name || `pieza ${piezas.length + 1}`, geo: g, color: c && mt.name !== '' && !MATERIALES[mt.name] ? [c.r, c.g, c.b] : null, mat: MATERIALES[mt?.name] ? mt.name : null });
     });
-  } else throw new Error('Ese formato no sirve. Usa STEP, IGES, STL, 3MF, OBJ o GLB.');
-  piezas = piezas.filter((p) => p.geo.attributes.position?.count > 2); if (!piezas.length) throw new Error('El archivo no tiene piezas sólidas.');
+  } else if (['f3d', 'f3z'].includes(ext)) throw aviso('Ese es el archivo propio de Fusion. Ábrelo, entra a Archivo → Exportar y elige STEP.');
+  else throw aviso('Ese formato no sirve. Usa STEP, IGES, STL, 3MF, OBJ o GLB.');
+  piezas = piezas.filter((p) => p.geo.attributes.position?.count > 2); if (!piezas.length) throw aviso('El archivo no tiene piezas sólidas.');
   const usados = new Map(); for (const p of piezas) { const n = (p.nombre || 'pieza').trim(), k = usados.get(n) || 0; usados.set(n, k + 1); p.nombre = k ? `${n} ${k + 1}` : n; p.mat ||= propone(p.color); if (p.color) p.propio = lineal(p.color); }
   return { piezas, unidad, arriba, triangulos: piezas.reduce((s, p) => s + (p.geo.index ? p.geo.index.count : p.geo.attributes.position.count) / 3, 0) };
 }

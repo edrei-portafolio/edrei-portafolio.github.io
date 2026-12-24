@@ -2,7 +2,7 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
+<script>(function(d){if('noModule' in HTMLScriptElement.prototype)d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
 <title>Impresión 3D de prototipos en Lima | Edrei</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Imprimo en 3D prototipos y piezas en filamento o resina. Te ayudo a elegir el material y, si no tienes el archivo, lo modelo. Trabajo en Lima.">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilos.css?v=20261224">
 <script src="/assets/js/config.js?v=20261224" defer></script>
-<script type="module" src="/assets/js/sitio.js?v=20261224"></script>
+<script type="module" src="/assets/js/sitio.js?v=20261224" onerror="document.documentElement.classList.remove('js')"></script>
 <!-- /marco:cabeza -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -80,7 +80,7 @@
   </nav>
 </div>
 </header>
-<a class="btn cotiza" href="/#contacto" data-cotiza data-servicio="Impresión 3D de prototipos" data-tipo="con-fabricacion"><span>Cotiza tu proyecto</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
+<a class="btn cotiza" href="/#contacto" data-cotiza data-servicio="Impresión 3D de prototipos"><span>Cotiza tu proyecto</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
 <!-- /marco:barra -->
 
 <main class="cont" id="contenido">
@@ -90,7 +90,7 @@
     <h1>Impresión 3D de prototipos y piezas</h1>
     <div class="s-cab-g">
       <p class="guia">Para probar una idea, revisar un encaje o hacer pocas piezas, imprimir en 3D suele ser el camino más corto. Si no tienes el archivo, lo modelo.</p>
-      <div class="s-ir"><a class="btn" href="/#contacto" data-servicio="Impresión 3D de prototipos" data-tipo="con-fabricacion"><span>Cotiza tu impresión</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a><a class="link" href="/#proyectos">Ver proyectos</a></div>
+      <div class="s-ir"><a class="btn" href="/#contacto" data-servicio="Impresión 3D de prototipos"><span>Cotiza tu impresión</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a><a class="link" href="/#proyectos">Ver proyectos</a></div>
     </div>
     <figure class="s-foto"><img src="/assets/img/servicio-impresion-3d-1500.webp" srcset="/assets/img/servicio-impresion-3d-900.webp 900w, /assets/img/servicio-impresion-3d-1500.webp 1500w" sizes="(min-width:1024px) 78vw, 100vw" width="1500" height="1000" alt="Impulsor verde a medio imprimir en 3D, con las capas a la vista" fetchpriority="high" decoding="async"><figcaption>Impulsor a medio imprimir en filamento. Modelo de muestra.</figcaption></figure>
   </header>
@@ -124,10 +124,10 @@
   <section class="sec" aria-labelledby="t-antes">
     <div class="cab"><h2 class="frase" id="t-antes">Lo que reviso antes de imprimir</h2><p class="guia">Esta carcasa está pensada para imprimirse. Usa «Separar» para ver cómo se arma.</p></div>
     <div class="s-2 s-visor">
-      <figure class="visor" id="v-carcasa" data-visor data-auto data-barra data-nombre="Carcasa para electrónica" data-modelo="/assets/3d/carcasa.glb" data-az="-32" data-el="28" data-piezas="16">
+      <figure class="visor" id="v-carcasa" data-visor data-auto data-barra data-siempre data-nombre="Carcasa para electrónica" data-modelo="/assets/3d/carcasa.glb" data-az="-32" data-el="28" data-piezas="16">
           <div class="visor-escena">
             <img class="visor-portada" src="/assets/img/visor-carcasa-1200.webp" srcset="/assets/img/visor-carcasa-600.webp 600w, /assets/img/visor-carcasa-1200.webp 1200w" sizes="(min-width:1024px) 560px, 100vw" width="1200" height="1200" alt="Carcasa de plástico para electrónica con pantalla y botones" loading="lazy" decoding="async">
-            <button class="visor-girar" type="button">Girar en 3D <small>0,4 MB</small></button>
+            <button class="visor-girar" type="button">Girar en 3D <small>391 KB</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>
         </figure>
@@ -169,7 +169,7 @@
 
   <section class="cierre" aria-labelledby="t-cierre">
     <div><h2 class="frase" id="t-cierre">¿Qué quieres imprimir?</h2><p class="guia">Mándame el archivo, o una foto con las medidas, y dime para qué la vas a usar.</p></div>
-    <a class="btn" href="/#contacto" data-servicio="Impresión 3D de prototipos" data-tipo="con-fabricacion"><span>Escribir un mensaje</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
+    <a class="btn" href="/#contacto" data-servicio="Impresión 3D de prototipos"><span>Escribir un mensaje</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
   </section>
 
   <section class="sec s-rel" aria-labelledby="t-rel">

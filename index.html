@@ -2,7 +2,7 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
+<script>(function(d){if('noModule' in HTMLScriptElement.prototype)d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
 <title>Diseño 3D y fabricación de piezas en Lima | Edrei</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Diseño tu pieza en 3D, compruebo que resista y la fabrico en Lima. Empieza con una idea, un dibujo, una foto o la pieza rota.">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilos.css?v=20261224">
 <script src="/assets/js/config.js?v=20261224" defer></script>
-<script type="module" src="/assets/js/sitio.js?v=20261224"></script>
+<script type="module" src="/assets/js/sitio.js?v=20261224" onerror="document.documentElement.classList.remove('js')"></script>
 <!-- /marco:cabeza -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -87,11 +87,11 @@
 
   <section class="hero" id="inicio" data-spy="" aria-labelledby="titular">
     <div class="hero-txt">
-      <h1 id="titular"><span>Diseño tu pieza en 3D, </span><span>compruebo que resista </span><span>y la fabrico.</span></h1>
+      <h1 id="titular"><span>Diseño tu pieza en&nbsp;3D, </span><span>compruebo que resista </span><span>y la fabrico.</span></h1>
       <p class="hero-sub">Trabajo en Lima con emprendedores, talleres y empresas. Puedes empezar con una idea, un dibujo, una foto o la pieza rota.</p>
       <p class="hero-ir"><a class="btn" href="#contacto"><span>Cotiza tu proyecto</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a><a class="link" href="#proyectos">Ver proyectos</a></p>
     </div>
-    <figure class="visor hero-visor" id="v-portada" data-visor data-fase="solido" data-nombre="Soporte de rodamiento" data-modelo="/assets/3d/soporte.glb" data-az="-34" data-el="22" data-vaiven>
+    <figure class="visor hero-visor" id="v-portada" data-visor data-fase="solido" data-nombre="Soporte de rodamiento" data-modelo="/assets/3d/soporte.glb" data-az="-34" data-el="22" data-margen=".86" data-vaiven>
       <div class="visor-escena">
         <img class="capa c-plano" src="/assets/img/portada-plano-760.webp" srcset="/assets/img/portada-plano-760.webp 760w, /assets/img/portada-plano-1400.webp 1400w" sizes="(min-width:1024px) 52vw, 100vw" width="1400" height="1400" alt="" decoding="async">
         <img class="capa c-esfuerzos" src="/assets/img/portada-esfuerzos-760.webp" srcset="/assets/img/portada-esfuerzos-760.webp 760w, /assets/img/portada-esfuerzos-1400.webp 1400w" sizes="(min-width:1024px) 52vw, 100vw" width="1400" height="1400" alt="" decoding="async">
@@ -106,7 +106,7 @@
         <button type="button" data-fase-ir="esfuerzos" aria-pressed="false">Simulación</button>
         <button type="button" data-fase-ir="solido" aria-pressed="true">Fabricación</button>
       </div>
-      <p class="fase-nota" id="fase-nota" aria-live="polite">Soporte de rodamiento en aluminio con tapa anodizada. Es un modelo de muestra: arrástralo para girarlo.</p>
+      <p class="fase-nota" id="fase-nota" aria-live="polite"><span>Soporte de rodamiento en aluminio con tapa anodizada. Es un modelo de muestra.</span> <span class="si-vivo">Arrástralo para girarlo.</span></p>
     </div>
   </section>
 
@@ -122,7 +122,7 @@
         <figure class="visor" id="v-reductor-planetario" data-visor data-auto data-barra data-nombre="Reductor planetario" data-modelo="/proyectos/reductor-planetario/modelo.glb" data-usdz="/proyectos/reductor-planetario/modelo.usdz" data-az="-32" data-el="20" data-piezas="16" data-anima>
           <div class="visor-escena">
             <img class="visor-portada" src="/proyectos/reductor-planetario/portada.webp" width="1200" height="1200" alt="Reductor planetario de aluminio con tres engranajes y eje de salida verde" loading="lazy" decoding="async">
-            <button class="visor-girar" type="button">Girar en 3D <small>0,8 MB</small></button>
+            <button class="visor-girar" type="button">Girar en 3D <small>854 KB</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>
         </figure>
@@ -142,7 +142,7 @@
         <figure class="visor" id="v-carcasa-para-electronica" data-visor data-auto data-barra data-nombre="Carcasa para electrónica" data-modelo="/proyectos/carcasa-electronica/modelo.glb" data-usdz="/proyectos/carcasa-electronica/modelo.usdz" data-az="-32" data-el="28" data-piezas="16">
           <div class="visor-escena">
             <img class="visor-portada" src="/proyectos/carcasa-electronica/portada.webp" width="1200" height="1200" alt="Carcasa de plástico abierta con su placa electrónica" loading="lazy" decoding="async">
-            <button class="visor-girar" type="button">Girar en 3D <small>0,4 MB</small></button>
+            <button class="visor-girar" type="button">Girar en 3D <small>391 KB</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>
         </figure>
@@ -160,7 +160,7 @@
         <figure class="visor" id="v-pinza-para-robot" data-visor data-auto data-barra data-nombre="Pinza para robot" data-modelo="/proyectos/pinza-robot/modelo.glb" data-usdz="/proyectos/pinza-robot/modelo.usdz" data-az="-28" data-el="16" data-piezas="22" data-anima>
           <div class="visor-escena">
             <img class="visor-portada" src="/proyectos/pinza-robot/portada.webp" width="1200" height="1200" alt="Pinza para robot de aluminio con brazos verdes y engranajes a la vista" loading="lazy" decoding="async">
-            <button class="visor-girar" type="button">Girar en 3D <small>0,6 MB</small></button>
+            <button class="visor-girar" type="button">Girar en 3D <small>609 KB</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>
         </figure>
@@ -186,7 +186,7 @@
   <section class="sec" id="servicios" data-spy="servicios" aria-labelledby="t-servicios">
     <div class="cab">
       <h2 class="titulo" id="t-servicios">Tipos de trabajo</h2>
-      <p class="guia">Contratas solo la parte que necesitas. Cada opción incluye lo de la anterior.</p>
+      <p class="guia">Contratas solo la parte que necesitas. Cada opción incluye lo de la anterior y, si ya tienes el plano o el archivo, paso directo a fabricar.</p>
     </div>
 
     <div class="tipo" id="solo-diseno" data-item>
@@ -195,8 +195,8 @@
         <p class="texto">Modelo tu pieza en la computadora y te entrego los planos con medidas y tolerancias, listos para llevarlos a cualquier taller.</p>
       </div>
       <dl class="datos">
-          <div><dt>Recibes</dt><dd>Modelo 3D (STEP, IGES o STL), planos (DWG o PDF) y renders</dd></div>
-          <div><dt>Te conviene</dt><dd>Si ya tienes quién fabrique la pieza o quieres ver la idea antes de gastar en material</dd></div>
+          <div><dt>Recibes</dt><dd>Modelo 3D (STEP, IGES o STL), planos (DWG o PDF) e imágenes realistas (renders)</dd></div>
+          <div><dt>Te conviene</dt><dd>Si ya tienes quién fabrique la pieza, quieres verla antes de gastar en material o necesitas el plano de una que ya no se vende</dd></div>
         </dl>
       <div class="tipo-serv">
         <a class="serv" href="/servicios/modelado-3d/"><span class="serv-img"><img src="/assets/img/servicio-modelado-3d-900.webp" width="900" height="600" loading="lazy" decoding="async" alt="Plano de fabricación con cotas y la pieza de aluminio apoyada encima"></span><b><span>Modelado 3D y planos</span></b></a>
@@ -222,7 +222,7 @@
     <div class="tipo" id="con-fabricacion" data-item>
       <div class="tipo-txt">
         <h3 class="frase-m">Diseño, simulación y fabricación</h3>
-        <p class="texto">Te entrego la pieza hecha, medida y probada. La fabrico con equipo propio o con talleres aliados, según lo que convenga a tu caso.</p>
+        <p class="texto">Te entrego la pieza nueva o el repuesto ya hecho, medido y probado. Lo fabrico con equipo propio o con talleres aliados, según lo que convenga a tu caso.</p>
       </div>
       <dl class="datos">
           <div><dt>Recibes</dt><dd>Lo anterior más la pieza terminada, desde un prototipo hasta lotes medianos</dd></div>
@@ -297,7 +297,7 @@
         <details open><summary>No tengo planos ni un modelo 3D. ¿Puedes ayudarme?<svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. Puedes empezar con fotos, medidas aproximadas, un dibujo a mano o la misma pieza. Si falta un dato importante, te lo pido.</p></details>
         <details><summary>¿Cuánto cuesta?<svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Depende de cuatro cosas: qué tan compleja es la pieza, el material, la cantidad y el plazo. Con una foto y una descripción corta puedo prepararte una propuesta con su cronograma.</p></details>
         <details><summary>Mi pieza está rota o ya no se vende. ¿La puedes rehacer?<svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>En muchos casos sí. Necesito la pieza o sus restos y saber dónde va montada. La mido, reconstruyo lo que falta y te entrego el modelo, los planos o la pieza nueva. <a class="link" href="/servicios/ingenieria-inversa/">Cómo hago la ingeniería inversa</a></p></details>
-        <details><summary>¿Puedo contratar solo una parte?<svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. Puede ser solo el modelo 3D, el diseño con simulación o el trabajo completo hasta la pieza terminada.</p></details>
+        <details><summary>¿Puedo contratar solo una parte?<svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Sí. Puede ser solo el modelo 3D, el diseño con simulación, solo la fabricación si ya tienes el plano, o el trabajo completo.</p></details>
         <details><summary>¿Qué archivos recibo?<svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>El modelo en STEP, IGES o STL y los planos en DWG o PDF. Son los formatos que abren los talleres y los programas de diseño.</p></details>
         <details><summary>¿Haces una sola pieza o varias?<svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Las dos cosas: desde un prototipo hasta lotes medianos.</p></details>
         <details><summary>¿La simulación garantiza que no se va a romper?<svg class="ic" aria-hidden="true"><use href="#i-mas"/></svg></summary><p>Reduce mucho el riesgo, pero no reemplaza una prueba real. El resultado depende de que la carga, el material y la forma de sujetar la pieza sean los correctos. Por eso dejo escrito en el informe qué supuse. <a class="link" href="/servicios/simulacion/">Cómo leer una simulación</a></p></details>
@@ -325,11 +325,14 @@
             <label><input type="radio" name="tipo" value="Solo el diseño 3D" data-tipo="solo-diseno"><span>Solo el diseño 3D</span></label>
             <label><input type="radio" name="tipo" value="Diseño 3D + simulación" data-tipo="con-simulacion"><span>Diseño + simulación</span></label>
             <label><input type="radio" name="tipo" value="Diseño, simulación y fabricación" data-tipo="con-fabricacion"><span>Todo, hasta la pieza</span></label>
+            <label><input type="radio" name="tipo" value="Solo fabricarla, ya tengo el plano o el archivo"><span>Solo fabricarla, ya tengo el plano</span></label>
             <label><input type="radio" name="tipo" value="Todavía no sé" checked><span>Todavía no sé</span></label>
           </div>
         </fieldset>
+        <p class="origen f-todo" id="origen" hidden><span><span></span> <b></b></span><button type="button" class="link">Quitar</button></p>
         <div class="f f-todo"><label for="detalle">Tu proyecto</label><textarea id="detalle" name="detalle" rows="5" placeholder="Ejemplo: necesito 4 soportes para un motor de 2 kg. Tengo la pieza original, pero está partida." required></textarea><p class="f-err" id="err-detalle"></p></div>
         <div class="form-fin f-todo">
+          <p class="aviso ancho" id="adjuntos" hidden></p>
           <a class="btn" id="por-whatsapp" href="https://wa.me/" target="_blank" rel="noopener" hidden><span>Enviar por WhatsApp</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a>
           <button class="btn" id="copiar" type="button"><span>Copiar mensaje</span></button>
           <p class="aviso" id="sin-numero" hidden>Muy pronto podrás enviarlo por WhatsApp desde aquí. Mientras tanto, copia tu mensaje ya ordenado.</p>

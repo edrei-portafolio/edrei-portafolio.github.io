@@ -2,7 +2,7 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
+<script>(function(d){if('noModule' in HTMLScriptElement.prototype)d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('con-movimiento')})(document.documentElement)</script>
 <title>Simulación de esfuerzos de piezas (elementos finitos) | Edrei</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Pongo la carga real sobre el modelo 3D y veo dónde trabaja más la pieza, cuánto se dobla y cuánto le sobra. Elementos finitos con informe técnico.">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilos.css?v=20261224">
 <script src="/assets/js/config.js?v=20261224" defer></script>
-<script type="module" src="/assets/js/sitio.js?v=20261224"></script>
+<script type="module" src="/assets/js/sitio.js?v=20261224" onerror="document.documentElement.classList.remove('js')"></script>
 <!-- /marco:cabeza -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -89,20 +89,20 @@
     <nav aria-label="Dónde estás"><ol class="migas"><li><a href="/">Inicio</a></li><li><a href="/#servicios">Tipos de trabajo</a></li><li aria-current="page">Simulación de esfuerzos</li></ol></nav>
     <h1>Simulación de esfuerzos antes de fabricar</h1>
     <div class="s-cab-g">
-      <p class="guia">Pongo la carga real sobre el modelo 3D y veo dónde trabaja más la pieza, cuánto se dobla y cuánto le sobra antes de deformarse.</p>
+      <p class="guia">Pongo la carga real sobre el modelo 3D y veo dónde trabaja más la pieza, cuánto se dobla y cuánto le sobra antes de quedar deformada.</p>
       <div class="s-ir"><a class="btn" href="/#contacto" data-servicio="Simulación de esfuerzos" data-tipo="con-simulacion"><span>Cotiza tu simulación</span><svg class="ic" aria-hidden="true"><use href="#i-ir"/></svg></a><a class="link" href="/#proyectos">Ver proyectos</a></div>
     </div>
-    <figure class="s-foto"><img src="/assets/img/servicio-simulacion-1500.webp" srcset="/assets/img/servicio-simulacion-900.webp 900w, /assets/img/servicio-simulacion-1500.webp 1500w" sizes="(min-width:1024px) 78vw, 100vw" width="1500" height="1000" alt="Mapa de esfuerzos de una pieza: la zona naranja es la que más trabaja" fetchpriority="high" decoding="async"><figcaption>Soporte de rodamiento con 600 kg de carga. Las zonas naranjas son las que más trabajan.</figcaption></figure>
+    <figure class="s-foto"><img src="/assets/img/servicio-simulacion-1500.webp" srcset="/assets/img/servicio-simulacion-900.webp 900w, /assets/img/servicio-simulacion-1500.webp 1500w" sizes="(min-width:1024px) 78vw, 100vw" width="1500" height="1000" alt="Mapa de esfuerzos de una pieza: la zona naranja es la que más trabaja" fetchpriority="high" decoding="async"><figcaption>Soporte de rodamiento, modelo de muestra, con 600 kg de carga. Las zonas naranjas son las que más trabajan.</figcaption></figure>
   </header>
 
   <section class="sec" aria-labelledby="t-caso">
-    <div class="cab"><h2 class="frase" id="t-caso">Un caso resuelto</h2><p class="guia">El soporte de la portada, con una carga de 6 kN sobre el rodamiento. Gíralo y busca la zona naranja.</p></div>
+    <div class="cab"><h2 class="frase" id="t-caso">Un ejemplo resuelto</h2><p class="guia">El soporte de la portada, un modelo de muestra, con una carga de 6 kN sobre el rodamiento. Gíralo y busca la zona naranja.</p></div>
     <div class="s-2 s-visor">
       <div>
-        <figure class="visor" id="v-soporte" data-visor data-auto data-barra data-nombre="Soporte con 600 kg de carga" data-modelo="/assets/3d/soporte.glb" data-az="-34" data-el="22" data-piezas="1" data-modo="esfuerzos" data-modos="esfuerzos:Esfuerzos,solido:Pieza,plano:Plano">
+        <figure class="visor" id="v-soporte" data-visor data-auto data-barra data-siempre data-nombre="Soporte con 600 kg de carga" data-modelo="/assets/3d/soporte.glb" data-az="-34" data-el="22" data-piezas="1" data-modo="esfuerzos" data-modos="esfuerzos:Esfuerzos,solido:Pieza,plano:Plano" data-margen=".86">
           <div class="visor-escena">
             <img class="visor-portada" src="/assets/img/visor-esfuerzos-1200.webp" srcset="/assets/img/visor-esfuerzos-600.webp 600w, /assets/img/visor-esfuerzos-1200.webp 1200w" sizes="(min-width:1024px) 560px, 100vw" width="1200" height="1200" alt="Soporte de rodamiento con su mapa de esfuerzos en colores" loading="lazy" decoding="async">
-            <button class="visor-girar" type="button">Girar en 3D <small>0,3 MB</small></button>
+            <button class="visor-girar" type="button">Girar en 3D <small>343 KB</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>
         </figure>
@@ -116,9 +116,9 @@
           <div><dt>Esfuerzo máximo</dt><dd>78 MPa, en los costados</dd></div>
           <div><dt>Cuánto se mueve</dt><dd>0,27 mm</dd></div>
           <div><dt>Factor de seguridad</dt><dd>3,5</dd></div>
-          <div><dt>Comprobación</dt><dd>Mismo resultado con dos mallas distintas</dd></div>
+          <div><dt>Comprobación</dt><dd>Repetí el cálculo con más detalle y dio lo mismo</dd></div>
         </dl>
-        <p class="texto s-aire">El color no dice si la pieza se rompe: dice dónde trabaja más. Lo importante es comparar el valor más alto con el límite del material. Aquí son 78 contra 276, así que aguantaría tres veces y media esa carga antes de deformarse.</p>
+        <p class="texto s-aire">El color no dice si la pieza se rompe: dice dónde trabaja más. Lo importante es comparar el valor más alto con el límite del material. Aquí son 78 contra 276, así que aguantaría tres veces y media esa carga antes de quedar deformada para siempre.</p>
       </div>
     </div>
   </section>

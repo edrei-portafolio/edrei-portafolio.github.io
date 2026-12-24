@@ -3,7 +3,7 @@
    2. Pone el mismo marco (cabecera, barra lateral, pie) en todas las páginas
    3. Escribe sitemap.xml
    En GitHub lo ejecuta solo la acción .github/workflows/proyectos.yml cada vez que subes un proyecto. */
-import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, appendFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,26 +33,29 @@ function miraGlb(ruta) {   // cuántas piezas tiene y si se mueve
   const j = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12)));
   return { piezas: (j.scenes?.[j.scene || 0]?.nodes || []).length, anima: !!j.animations?.length, mb: b.length / 1048576 };
 }
-const proyectos = [];
+const proyectos = [], carpeta = (c) => statSync(p(c)).isDirectory(), archivos = (c) => readdirSync(p(c)).filter((x) => !/^[._]/.test(x));
+const busca = (c, ...nombres) => { const hay = archivos(c); for (const n of nombres) { const x = hay.find((y) => y.toLowerCase() === n); if (x) return x; } return ''; };   // da igual si vienen con mayúsculas
 if (existsSync(p('proyectos'))) for (const d of readdirSync(p('proyectos')).sort()) {
-  const c = join('proyectos', d); if (!statSync(p(c)).isDirectory() || /^[._]/.test(d)) continue;
+  let c = join('proyectos', d); if (!carpeta(c) || /^[._]/.test(d)) continue;
   try {
-    if (!existsSync(p(c, 'ficha.txt'))) throw new Error('falta ficha.txt');
-    if (!existsSync(p(c, 'modelo.glb'))) throw new Error('falta modelo.glb');
-    const f = leeFicha(lee(join(c, 'ficha.txt'))); if (!f.nombre) throw new Error('la ficha no tiene "nombre"');
+    if (!busca(c, 'ficha.txt')) { const dentro = archivos(c).filter((x) => carpeta(join(c, x)) && busca(join(c, x), 'ficha.txt')); if (dentro.length === 1) c = join(c, dentro[0]); }   // al descomprimir en Windows queda una carpeta dentro de otra igual
+    const OTRA = 'Ábrelo de nuevo en /agregar/, guarda la carpeta y súbela completa', hay = archivos(c), ficha = busca(c, 'ficha.txt'); if (!ficha) throw new Error(`falta ficha.txt. ${OTRA}`);
+    const glb = hay.filter((x) => /\.glb$/i.test(x)), modelo = busca(c, 'modelo.glb') || (glb.length === 1 ? glb[0] : ''); if (!modelo) throw new Error(`falta modelo.glb. ${OTRA}`);
+    const f = leeFicha(lee(join(c, ficha))); if (!f.nombre) throw new Error('la ficha no tiene nombre. Agrega una línea como "nombre: Soporte para cámara"');
     if (/^no$/i.test(f.publicar || '')) continue;
-    const portada = ['portada.webp', 'portada.jpg', 'portada.png'].find((x) => existsSync(p(c, x))); if (!portada) throw new Error('falta portada.webp');
-    const [az, el] = (f.vista || '-34, 22').split(/[,;]/).map((x) => parseFloat(x) || 0);
-    let id = slug(f.nombre); while (proyectos.some((q) => q.id === id)) id += '-2';
-    proyectos.push({ ...f, id, c: '/' + c.split(/[\\/]/).map(encodeURIComponent).join('/'), portada, az, el, orden: parseFloat(f.orden) || 99, usdz: existsSync(p(c, 'modelo.usdz')), ...miraGlb(p(c, 'modelo.glb')), peq: existsSync(p(c, 'portada-600.webp')) });
+    const portada = busca(c, 'portada.jpg', 'portada.jpeg', 'portada.png', 'portada.webp'); if (!portada) throw new Error(`falta la imagen de portada (portada.webp, .jpg o .png). ${OTRA}`);
+    const [az, el] = (f.vista || '-34, 22').split(/[,;]/).map((x) => parseFloat(x) || 0), n = parseFloat(f.orden);
+    let id = slug(f.nombre) || slug(d) || 'proyecto'; while (proyectos.some((q) => q.id === id)) id += '-2';
+    proyectos.push({ ...f, id, c: '/' + c.split(/[\\/]/).map(encodeURIComponent).join('/'), modelo: encodeURIComponent(modelo), portada: encodeURIComponent(portada), foto: /\.jpe?g$/i.test(portada), az, el, orden: Number.isFinite(n) ? n : 99, usdz: busca(c, 'modelo.usdz'), ...miraGlb(p(c, modelo)), peq: /\.webp$/i.test(portada) && busca(c, 'portada-600.webp') });
   } catch (e) { avisos.push(`El proyecto "${d}" no se publicó: ${e.message}.`); }
 }
-proyectos.sort((a, b) => a.orden - b.orden || a.c.localeCompare(b.c));
+const muestra = (q) => /^modelo de muestra/i.test(q.estado || '');   // con el mismo número de orden, tus proyectos van antes que los de muestra
+proyectos.sort((a, b) => a.orden - b.orden || muestra(a) - muestra(b) || a.c.localeCompare(b.c));
 
-const mb = (n) => `${n.toFixed(1).replace('.', ',')} MB`;
-const visor = (q, { auto = true, barra = true, primero = false } = {}) => `<figure class="visor" id="v-${q.id}" data-visor${auto ? ' data-auto' : ''}${barra ? ' data-barra' : ''} data-nombre="${esc(q.nombre)}" data-modelo="${q.c}/modelo.glb"${q.usdz ? ` data-usdz="${q.c}/modelo.usdz"` : ''} data-az="${q.az}" data-el="${q.el}" data-piezas="${q.piezas}"${q.anima ? ' data-anima' : ''}>
+const mb = (n) => (n < .95 ? `${Math.max(1, Math.round(n * 1024))} KB` : `${n.toFixed(1).replace('.', ',')} MB`);
+const visor = (q, { auto = true, barra = true, primero = false } = {}) => `<figure class="visor" id="v-${q.id}" data-visor${auto ? ' data-auto' : ''}${barra ? ' data-barra' : ''} data-nombre="${esc(q.nombre)}" data-modelo="${q.c}/${q.modelo}"${q.usdz ? ` data-usdz="${q.c}/${encodeURIComponent(q.usdz)}"` : ''} data-az="${q.az}" data-el="${q.el}" data-piezas="${q.piezas}"${q.anima ? ' data-anima' : ''}>
           <div class="visor-escena">
-            <img class="visor-portada" src="${q.c}/${q.portada}"${q.peq ? ` srcset="${q.c}/portada-600.webp 600w, ${q.c}/${q.portada} 1200w" sizes="(min-width:1100px) 680px, 100vw"` : ''} width="1200" height="1200" alt="${esc(q['descripcion de la imagen'] || q.nombre)}"${primero ? '' : ' loading="lazy"'} decoding="async">
+            <img class="visor-portada${q.foto ? ' foto' : ''}" src="${q.c}/${q.portada}"${q.peq ? ` srcset="${q.c}/${encodeURIComponent(q.peq)} 600w, ${q.c}/${q.portada} 1200w" sizes="(min-width:1100px) 680px, 100vw"` : ''} width="1200" height="1200" alt="${esc(q['descripcion de la imagen'] || q.nombre)}"${primero ? '' : ' loading="lazy"'} decoding="async">
             <button class="visor-girar" type="button">Girar en 3D <small>${mb(q.mb)}</small></button>
             <p class="visor-pista" aria-hidden="true">Arrastra para girar</p>
           </div>
@@ -73,7 +76,7 @@ const lista = proyectos.map((q) => `
 const SERVICIOS = [['modelado-3d', 'Modelado 3D y planos'], ['ingenieria-inversa', 'Ingeniería inversa y repuestos'], ['simulacion', 'Simulación de esfuerzos'], ['mecanismos', 'Mecanismos y neumática'], ['impresion-3d', 'Impresión 3D de prototipos'], ['fabricacion', 'CNC, láser y metalmecánica']];
 const PASOS = ['Me cuentas', 'Diseño en 3D', 'Compruebo', 'Fabrico', 'Entrego'];
 const TIPOS = [['solo-diseno', 'Solo el diseño 3D'], ['con-simulacion', 'Diseño 3D + simulación'], ['con-fabricacion', 'Diseño, simulación y fabricación']];
-const TIPO_DE = { 'modelado-3d': 'solo-diseno', simulacion: 'con-simulacion', mecanismos: 'con-simulacion', 'impresion-3d': 'con-fabricacion', fabricacion: 'con-fabricacion' };   // qué opción marca el formulario al venir de cada página
+const TIPO_DE = { 'modelado-3d': 'solo-diseno', simulacion: 'con-simulacion', mecanismos: 'con-simulacion' };   // qué opción marca el formulario al venir de cada página
 const ic = (id) => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 const cabeza = `
@@ -84,7 +87,7 @@ const cabeza = `
 <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/estilos.css?v=${V}">
 <script src="/assets/js/config.js?v=${V}" defer></script>
-<script type="module" src="/assets/js/sitio.js?v=${V}"></script>
+<script type="module" src="/assets/js/sitio.js?v=${V}" onerror="document.documentElement.classList.remove('js')"></script>
 `;
 const sprite = `
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -159,6 +162,7 @@ for (const g of paginas) {
   if (g.inicio) h = region(h, 'proyectos:lista', lista, g.archivo);
   guarda(g.archivo, h);
 }
+for (const f of ['assets/js/sitio.js', 'assets/js/visor.js', 'agregar/agregar.js', 'agregar/index.html']) if (existsSync(p(f))) guarda(f, lee(f).replace(/(\?v=|const V = ')\d{8}/g, `$1${V}`));   // la misma versión en todos los archivos
 const fecha = (g) => {   // fecha real del último cambio de cada página
   const f = g.inicio ? `"${g.archivo}" proyectos` : `"${g.archivo}"`;
   try { if (!execSync(`git status --porcelain -- ${f}`, { cwd: RAIZ }).toString().trim()) { const d = execSync(`git log -1 --format=%cI -- ${f}`, { cwd: RAIZ }).toString().trim(); if (d) return d.slice(0, 10); } } catch { /* sin git */ }
@@ -168,3 +172,4 @@ guarda('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="ht
 
 console.log(`${proyectos.length} proyectos, ${paginas.length} páginas, ${cambios} archivos cambiados.`);
 for (const a of avisos) console.log(process.env.GITHUB_ACTIONS ? `::warning::${a}` : `AVISO: ${a}`);
+if (avisos.length && process.env.GITHUB_OUTPUT) { appendFileSync(process.env.GITHUB_OUTPUT, 'avisos=si\n'); appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Falta corregir algo\n\n${avisos.map((a) => `- ${a}`).join('\n')}\n\nLos demás proyectos sí se publicaron.\n`); }

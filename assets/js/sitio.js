@@ -20,7 +20,7 @@ function datos() {
   if (CFG.correo) pon(CFG.correo, `mailto:${CFG.correo}`);
   for (const [k, t] of [['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['youtube', 'YouTube']]) if (CFG.redes?.[k]) pon(t, CFG.redes[k]);
   const sobre = $('#sobre-mi .sobre-g > div');
-  if (CFG.foto && sobre) { const i = new Image(680, 850); i.src = CFG.foto; i.alt = `Retrato de ${CFG.nombre}`; i.loading = 'lazy'; i.className = 'sobre-foto'; sobre.before(i); }
+  if (CFG.foto && sobre) { const i = new Image(680, 850); i.src = CFG.foto; i.alt = `Retrato de ${CFG.nombre}`; i.loading = 'lazy'; i.className = 'sobre-foto'; sobre.before(i); sobre.parentElement.classList.add('con-foto'); }
 }
 
 /* ---------- Dónde estás: barra lateral, pestañas y avance ---------- */
@@ -62,12 +62,12 @@ function navegacion() {
 /* ---------- Portada: la misma pieza en diseño, simulación y fabricación ---------- */
 const NOTAS = {
   plano: 'Primero el modelo en la computadora: 128 mm de ancho y cada agujero en su sitio.',
-  esfuerzos: 'Con unos 600 kg de carga, la zona naranja es la que más trabaja. Resiste 3,5 veces eso antes de deformarse.',
-  solido: 'Soporte de rodamiento en aluminio con tapa anodizada. Es un modelo de muestra: arrástralo para girarlo.',
+  esfuerzos: 'Con unos 600 kg encima, la zona naranja es la que más trabaja. El soporte resiste 3,5 veces eso antes de quedar deformado.',
+  solido: 'Soporte de rodamiento en aluminio con tapa anodizada. Es un modelo de muestra.',
 };
 function portada() {
   const fig = $('#v-portada'); if (!fig) return;
-  const botones = $$('[data-fase-ir]'), nota = $('#fase-nota'), esc = $('.visor-escena', fig), barre = $('.barre', fig);
+  const botones = $$('[data-fase-ir]'), nota = $('#fase-nota span'), esc = $('.visor-escena', fig), barre = $('.barre', fig);
   let turno = 0;
   const pon = (f, suave = true) => {
     fig.classList.toggle('sin-paso', !suave); if (!suave) void fig.offsetWidth;
@@ -77,6 +77,7 @@ function portada() {
   botones.forEach((b) => b.addEventListener('click', () => {
     turno++; const f = b.dataset.faseIr; nota.textContent = NOTAS[f]; pon(f); const v = visor.de(fig); if (v?.vivo) v.pideModo(f);
   }));
+  if (visor.solo()) fig.classList.add('se-enciende');
   const vivo = () => { fig.dataset.auto = ''; visor.revisa(); };   // en computadora la portada pasa a 3D real sin que se note
   const imgs = $$('.capa', fig).map((i) => i.decode().catch(() => {}));
   const animar = !quieto.matches && scrollY < 60 && !location.hash;
@@ -108,13 +109,19 @@ function contacto() {
   // de qué parte del sitio viene la persona
   let origen = ''; try { origen = sessionStorage.getItem('origen') || ''; } catch { /* sin permiso */ }
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-proyecto],[data-servicio]'); if (!a) return; const d = a.dataset, o = JSON.stringify({ proyecto: d.proyecto, servicio: d.servicio, tipo: d.tipo }); origen = o; try { sessionStorage.setItem('origen', o); } catch { /* sin permiso */ } aplica(); });
-  const f = $('#mensaje'), dato = () => { try { return JSON.parse(origen || '{}'); } catch { return {}; } };
-  const aplica = () => { const t = dato().tipo; if (f && t) { const r = $(`[data-tipo="${t}"]`, f); if (r) r.checked = true; } arma(); };
+  const f = $('#mensaje'), caja = $('#origen'), dato = () => { try { return JSON.parse(origen || '{}'); } catch { return {}; } };
+  const aplica = () => {
+    if (!f) return; const o = dato(), r = o.tipo && $(`[data-tipo="${o.tipo}"]`, f); if (r) r.checked = true;
+    caja.hidden = !(o.proyecto || o.servicio); if (!caja.hidden) { $('span span', caja).textContent = o.proyecto ? 'Parecido a:' : 'Servicio:'; $('b', caja).textContent = o.proyecto || o.servicio; }   // lo que va en el mensaje siempre está a la vista
+    arma();
+  };
   const val = (n) => (f.elements[n]?.value || '').trim();
   const mensaje = () => { const o = dato(); return [`Hola, ${CFG.nombre}. Quiero cotizar un proyecto.`, '', `Necesito: ${val('tipo')}`, o.servicio ? `Servicio que vi: ${o.servicio}` : '', o.proyecto ? `Parecido a: ${o.proyecto}` : '', val('detalle') ? `Mi proyecto: ${val('detalle')}` : '', '', `Nombre: ${val('nombre')}`, `Contacto: ${val('medio')}`].filter((l, i) => l || i === 1 || i === 6).join('\n'); };
   const arma = () => { if (f && numero) $('#por-whatsapp').href = wa(mensaje()); };
   if (!f) return;
   const bWa = $('#por-whatsapp'), bCo = $('#copiar'), est = $('#estado');
+  $('button', caja).addEventListener('click', (e) => { origen = ''; try { sessionStorage.removeItem('origen'); } catch { /* sin permiso */ } aplica(); if (!e.detail) f.elements.detalle.focus(); });
+  const adj = $('#adjuntos'); adj.hidden = !(numero || CFG.correo); adj.textContent = numero ? 'Las fotos, planos o archivos los adjuntas en el chat de WhatsApp, junto con este mensaje.' : 'Las fotos, planos o archivos los adjuntas en el correo.';
   bWa.hidden = !numero; $('#sin-numero').hidden = !!(numero || CFG.correo); bCo.classList.toggle('btn-2', !!numero);
   const di = (t, mal = false) => { est.textContent = t; est.classList.toggle('mal', mal); };
   const marca = (n, mal) => { const e = f.elements[n], er = $(`#err-${n}`); e.classList.toggle('mal', mal); if (mal) { e.setAttribute('aria-invalid', 'true'); e.setAttribute('aria-describedby', er.id); } else { e.removeAttribute('aria-invalid'); e.removeAttribute('aria-describedby'); } er.textContent = mal ? FALTA[n] : ''; };
@@ -136,10 +143,13 @@ function contacto() {
 function circuito() {
   const c = $('#circuito'), b = $('#probar'); if (!c || !b) return; b.hidden = false;
   const pon = (si) => { c.classList.toggle('on', si); b.setAttribute('aria-pressed', String(si)); b.firstElementChild.textContent = si ? 'Suelta el botón' : 'Presiona el botón'; };
-  b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); pon(true); });
-  for (const t of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(t, () => pon(false));
-  b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) pon(true); } });
-  b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') pon(false); });
+  // un toque corto también se alcanza a ver: el cilindro sale por lo menos un segundo
+  let desde = 0, reloj = 0; const aprieta = () => { clearTimeout(reloj); desde = performance.now(); pon(true); }, suelta = () => { clearTimeout(reloj); reloj = setTimeout(() => pon(false), Math.max(0, 1100 - performance.now() + desde)); };
+  b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); aprieta(); });
+  for (const t of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(t, suelta);
+  b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) aprieta(); } });
+  b.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') suelta(); });
+  b.addEventListener('click', (e) => { if (!e.detail && !c.classList.contains('on')) { aprieta(); suelta(); } });   // lectores de pantalla
   b.addEventListener('contextmenu', (e) => e.preventDefault());
 }
 
