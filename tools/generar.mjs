@@ -162,7 +162,7 @@ for (const g of paginas) {
   if (g.inicio) h = region(h, 'proyectos:lista', lista, g.archivo);
   guarda(g.archivo, h);
 }
-for (const f of ['assets/js/sitio.js', 'assets/js/visor.js', 'agregar/agregar.js', 'agregar/index.html']) if (existsSync(p(f))) guarda(f, lee(f).replace(/(\?v=|const V = ')\d{8}/g, `$1${V}`));   // la misma versión en todos los archivos
+for (const f of ['assets/js/sitio.js', 'assets/js/visor.js', 'agregar/agregar.js', 'agregar/index.html']) if (existsSync(p(f))) guarda(f, lee(f).replace(/(\?v=|const V = ')\d{8}/g, (_, a) => a + V));   // la misma versión en todos los archivos
 const fecha = (g) => {   // fecha real del último cambio de cada página
   const f = g.inicio ? `"${g.archivo}" proyectos` : `"${g.archivo}"`;
   try { if (!execSync(`git status --porcelain -- ${f}`, { cwd: RAIZ }).toString().trim()) { const d = execSync(`git log -1 --format=%cI -- ${f}`, { cwd: RAIZ }).toString().trim(); if (d) return d.slice(0, 10); } } catch { /* sin git */ }

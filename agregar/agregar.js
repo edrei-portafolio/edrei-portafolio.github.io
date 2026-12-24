@@ -35,7 +35,7 @@ function rehace(encuadra = false) {
     const antes = url; ({ grupo, medidas } = C.arma(d, { unidad, giro })); glb = await C.aGlb(grupo, d.triangulos); url = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
     document.body.classList.add('con-modelo'); const fig = $('#v-previa'), m = await M.carga(url); M.monta($('.visor-escena', fig), m, vista); fig.classList.add('vivo', 'usado');
     if (antes) { M.olvida(antes); URL.revokeObjectURL(antes); }   // el modelo anterior ya no hace falta
-    const n = medidas.map((v) => String(v >= 100 || Math.abs(v - Math.round(v)) < .1 ? Math.round(v) : Math.round(v * 10) / 10).replace('.', ',')); $('#mide').textContent = `${n.join(' × ')} mm`;
+    const n = medidas.map((v) => String(v >= 100 || Math.abs(v - Math.round(v)) < .15 ? Math.round(v) : Math.round(v * 10) / 10).replace('.', ',')); $('#mide').textContent = `${n.join(' × ')} mm`;
     const dm = $('[data-k="Medidas"]'); if (dm && !dm.tocado) dm.value = `${n.join(' × ')} mm`;
     $$('#unidades button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.u === unidad)));
     const mb = glb.length / 1048576; $('#peso').textContent = `Pesa ${mb < .95 ? `${Math.max(1, Math.round(mb * 1024))} KB` : `${mb.toFixed(1).replace('.', ',')} MB`}. ${mb > 6 ? 'Es mucho para un celular: en Fusion, oculta tornillos o detalles internos y vuelve a exportar.' : 'Bien para celular.'}`;

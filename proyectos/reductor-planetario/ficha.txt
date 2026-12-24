@@ -1,11 +1,11 @@
 nombre: Reductor planetario
-frase: Baja la velocidad de un motor a la cuarta parte y multiplica su fuerza. Los tres engranajes verdes giran alrededor del central y se reparten la carga.
+frase: Baja la velocidad de un motor a la cuarta parte y multiplica su fuerza. Tres engranajes giran alrededor del central, se reparten la carga y mueven el eje verde de salida.
 estado: Modelo de muestra
-Medidas: 92 × 92 × 113 mm
+Medidas: 92 × 92 × 105 mm
 Relación: 4 a 1
 Material: Aluminio y acero
 Proceso: Torno, CNC y tallado de engranajes
 Archivos: STEP, STL y planos en PDF
 vista: -32, 20
 orden: 91
-descripcion de la imagen: Reductor planetario de aluminio con tres engranajes y eje de salida verde
+descripcion de la imagen: Reductor planetario de aluminio con tres engranajes a la vista y eje de salida verde

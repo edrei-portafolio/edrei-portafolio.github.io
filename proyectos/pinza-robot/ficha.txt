@@ -2,9 +2,10 @@ nombre: Pinza para robot
 frase: Los dos dedos abren y cierran siempre paralelos, para sujetar piezas de distinto ancho sin que resbalen.
 estado: Modelo de muestra
 Medidas: 142 × 70 × 177 mm
+Abre hasta: 65 mm
 Movimiento: Un solo motor para los dos dedos
-Material: Aluminio, acero y caucho
+Material: Aluminio, acero, latón y caucho
 Proceso: CNC y corte láser
 vista: -28, 16
 orden: 93
-descripcion de la imagen: Pinza para robot de aluminio con brazos verdes y engranajes a la vista
+descripcion de la imagen: Pinza para robot de aluminio con brazos verdes y engranajes de latón a la vista

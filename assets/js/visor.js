@@ -18,7 +18,7 @@ const traeMotor = () => {
   return (pidiendo ||= import(MOTOR).then((m) => { motor = m.crea(); motor.alDibujar = alDibujar; motor.alPerder = () => actual?.suelta(); gestos(motor.lienzo); return motor; }).catch((e) => { pidiendo = null; throw e; }));
 };
 const el = (tag, clase, html, attrs) => { const e = document.createElement(tag); if (clase) e.className = clase; if (html) e.innerHTML = html; for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
-export const medida = (v) => String(v >= 100 || Math.abs(v - Math.round(v)) < .1 ? Math.round(v) : Math.round(v * 10) / 10).replace('.', ',');   // un disco de 70 se lee 70, no 69,9
+export const medida = (v) => String(v >= 100 || Math.abs(v - Math.round(v)) < .15 ? Math.round(v) : Math.round(v * 10) / 10).replace('.', ',');   // un disco de 70 se lee 70, no 69,9
 const icono = (id) => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
 
 class Visor {

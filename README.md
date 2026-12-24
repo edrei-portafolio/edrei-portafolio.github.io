@@ -13,9 +13,9 @@ En uno o dos minutos el proyecto aparece solo en la página, con su visor 3D, su
 
 **¿No aparece?** Si a la carpeta le falta algo, GitHub te manda un correo. En [Actions](https://github.com/edrei-portafolio/edrei-portafolio.github.io/actions) abre la última ejecución: el resumen dice qué falta y cómo arreglarlo.
 
-**Cambiar un texto:** abre `proyectos/<nombre>/ficha.txt` en GitHub, presiona el lápiz, edita y guarda.
-**Cambiar la portada:** sube a la carpeta una imagen llamada `portada.jpg` o `portada.png`. Se usa esa en lugar de la que se creó sola.
-**Quitar un proyecto:** borra su carpeta, o escribe `publicar: no` en su ficha.
+- **Cambiar un texto:** abre `proyectos/<nombre>/ficha.txt` en GitHub, presiona el lápiz, edita y guarda.
+- **Cambiar la portada:** sube a la carpeta una imagen llamada `portada.jpg` o `portada.png`. Se usa esa en lugar de la que se creó sola.
+- **Quitar un proyecto:** borra su carpeta, o escribe `publicar: no` en su ficha.
 
 Los tres proyectos actuales son **modelos de muestra**. Sube primero uno tuyo y después borra esas carpetas.
 
